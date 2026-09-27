@@ -7,6 +7,76 @@
     scroll-behavior: smooth;
   }
   body {
-    @apply bg-bg text-ink font-sans antialiased;
+    @apply bg-bg text-ink font-sans antialiased selection:bg-primary/20 selection:text-ink;
   }
+
+  /* Font Scaling for Accessibility */
+  html.text-size-normal {
+    font-size: 16px;
+  }
+  html.text-size-large {
+    font-size: 18px;
+  }
+  html.text-size-larger {
+    font-size: 20px;
+  }
+
+  /* High Contrast Mode */
+  html.high-contrast {
+    --tw-bg-opacity: 1;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+  html.high-contrast * {
+    border-color: #17231c !important;
+  }
+  html.high-contrast .text-muted {
+    color: #2b3a31 !important;
+  }
+  html.high-contrast .bg-surface {
+    background-color: #ffffff !important;
+    border: 2px solid #000000 !important;
+  }
+  html.high-contrast .bg-bg {
+    background-color: #ffffff !important;
+  }
+  html.high-contrast button,
+  html.high-contrast a {
+    outline-offset: 2px;
+  }
+
+  /* Reduced Motion */
+  html.reduce-motion *,
+  html.reduce-motion *::before,
+  html.reduce-motion *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom interactive details */
+.glow-primary {
+  box-shadow: 0 10px 25px -5px rgba(76, 175, 125, 0.25);
+}
+
+.glow-card {
+  box-shadow: 0 4px 20px -2px rgba(23, 35, 28, 0.05);
+}
+
+/* Custom subtle badge shine */
+@keyframes pulseSubtle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 3s ease-in-out infinite;
 }
