@@ -56,27 +56,16 @@ export default function Navbar() {
             className="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-primary rounded-xl p-1"
             aria-label="Habitly Beranda"
           >
-            <div className="relative w-10 h-10 flex items-center justify-center rounded-xl bg-primary/10 overflow-hidden group-hover:scale-105 transition-transform duration-200">
+            <div className="flex flex-col">
               <img
                 src="/src/assets/Logo.png"
                 alt="Habitly Logo"
-                className="w-8 h-8 object-contain"
+                className="w-32 object-contain"
                 onError={(e) => {
                   e.target.style.display = 'none';
                   e.target.nextSibling.style.display = 'flex';
                 }}
               />
-              <span className="hidden text-primary font-bold text-lg">H</span>
-            </div>
-            <div className="flex flex-col">
-              <div className="flex items-center gap-2">
-                <span className="text-xl font-extrabold tracking-tight text-ink">
-                  Habitly
-                </span>
-                <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-primary/10 text-primary-dark">
-                  INVENTION 2026
-                </span>
-              </div>
               <span className="text-[11px] text-muted tracking-tight hidden sm:block">
                 Small habits. Better days.
               </span>
