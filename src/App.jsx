@@ -1,7 +1,19 @@
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AccessibilityProvider } from './context/AccessibilityContext';
+import Landing from './pages/Landing';
+import Onboarding from './pages/Onboarding';
+
 export default function App() {
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <h1 className="text-3xl font-bold text-primary">Habitly Setup OK</h1>
-    </div>
+    <AccessibilityProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/onboarding" element={<Onboarding />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AccessibilityProvider>
   );
 }
