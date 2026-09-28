@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Navigate } from 'react-router-dom';
 import {
   ArrowLeft, ArrowRight, CheckCircle2, Sparkles,
   Droplets, Footprints, Moon, HeartHandshake, Apple, PhoneOff,
@@ -376,8 +376,7 @@ export default function Onboarding() {
 
   // If already done onboarding, redirect
   if (state.user.onboardingDone) {
-    navigate('/dashboard', { replace: true });
-    return null;
+    return <Navigate to="/dashboard" replace />;
   }
 
   const goalData = goals.find(g => g.id === selectedGoal);
