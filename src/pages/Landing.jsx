@@ -5,7 +5,6 @@ import ProblemSection from '../components/landing/ProblemSection';
 import HowItWorksSection from '../components/landing/HowItWorksSection';
 import CategoryExplorerSection from '../components/landing/CategoryExplorerSection';
 import StreakPhilosophySection from '../components/landing/StreakPhilosophySection';
-import AccessibilityShowcase from '../components/landing/AccessibilityShowcase';
 import StudentStorySection from '../components/landing/StudentStorySection';
 import CtaSection from '../components/landing/CtaSection';
 import Footer from '../components/navigation/Footer';
@@ -37,10 +36,7 @@ export default function Landing() {
         {/* 5. Streak System & Streak Shield Philosophy */}
         <StreakPhilosophySection />
 
-        {/* 6. Accessibility Showcase (Live Controls) */}
-        <AccessibilityShowcase />
-
-        {/* 7. Student Case Study (Raka's Story) */}
+        {/* 6. Student Case Study (Raka's Story) */}
         <StudentStorySection />
 
         {/* 8. Call to Action */}
