@@ -34,7 +34,6 @@ export default function Navbar() {
     { name: 'Kategori', href: '#categories' },
     { name: 'Streak Shield', href: '#streak-shield' },
     { name: 'Mengapa Habitly', href: '#problem' },
-    { name: 'Aksesibilitas', href: '#accessibility' },
   ];
 
   const handleNavClick = (e, href) => {

@@ -65,11 +65,6 @@ export default function Footer() {
                   Mengapa Habitly
                 </a>
               </li>
-              <li>
-                <a href="#accessibility" className="text-muted hover:text-primary transition-colors">
-                  Fitur Aksesibilitas
-                </a>
-              </li>
             </ul>
           </div>
 
