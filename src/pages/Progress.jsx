@@ -1,0 +1,141 @@
+import React, { useEffect } from 'react';
+import { TrendingUp, Flame, ShieldCheck, Target, Calendar } from 'lucide-react';
+import { useHabit } from '../context/HabitContext';
+import { getLevelFromXp, levels } from '../data/habits';
+import AppLayout from '../components/navigation/AppLayout';
+import Card from '../components/ui/Card';
+
+export default function Progress() {
+  const { state, weeklyData, today, totalHabits } = useHabit();
+  const { streak, xp, completionLog } = state;
+
+  const currentLevel = getLevelFromXp(xp);
+  const nextLevel = levels.find(l => l.level === currentLevel.level + 1);
+  const levelPct = nextLevel
+    ? Math.round(((xp - currentLevel.minXp) / (nextLevel.minXp - currentLevel.minXp)) * 100)
+    : 100;
+
+  const totalCompleted = Object.values(completionLog).flat().length;
+  const maxCompleted = Math.max(...weeklyData.map(d => d.completed), 1);
+
+  const completionRate = weeklyData.length > 0
+    ? Math.round(weeklyData.reduce((s, d) => s + d.pct, 0) / weeklyData.length)
+    : 0;
+
+  useEffect(() => {
+    document.title = 'Progress — Habitly | INVENTION 2026';
+  }, []);
+
+  return (
+    <AppLayout>
+      <div className="space-y-6">
+        <div>
+          <h1 className="text-2xl font-extrabold text-ink">Progress</h1>
+          <p className="text-sm text-muted">Perkembanganmu selama ini</p>
+        </div>
+
+        {/* Stats grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {[
+            { label: 'Streak Saat Ini', value: `${streak.current}h`, icon: Flame, color: 'amber', fill: true },
+            { label: 'Streak Terbaik', value: `${streak.longest}h`, icon: Target, color: 'blue' },
+            { label: 'Selesai 7 Hari', value: `${completionRate}%`, icon: TrendingUp, color: 'primary' },
+            { label: 'Total Habit', value: totalCompleted, icon: Calendar, color: 'purple' },
+          ].map((s, i) => {
+            const Icon = s.icon;
+            return (
+              <Card key={i} className="p-4 text-center">
+                <div className="flex items-center justify-center gap-1 mb-1">
+                  <Icon className={`w-5 h-5 text-${s.color === 'primary' ? 'primary' : s.color + '-500'} ${s.fill ? 'fill-amber-500' : ''}`} />
+                  <span className={`text-2xl font-black text-${s.color === 'primary' ? 'primary-dark' : s.color + '-600'}`}>{s.value}</span>
+                </div>
+                <p className="text-xs font-bold text-muted">{s.label}</p>
+              </Card>
+            );
+          })}
+        </div>
+
+        {/* Level progress */}
+        <Card className="p-5">
+          <div className="flex items-center justify-between mb-3">
+            <div>
+              <h2 className="text-sm font-extrabold text-ink">Level Progress</h2>
+              <p className="text-xs text-muted">Level {currentLevel.level}: {currentLevel.name}</p>
+            </div>
+            <span className="text-xl font-black text-primary">{xp} XP</span>
+          </div>
+          <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+            <div
+              className="h-full bg-gradient-to-r from-primary to-emerald-400 rounded-full transition-all duration-700"
+              style={{ width: `${Math.min(levelPct, 100)}%` }}
+            />
+          </div>
+          <div className="flex justify-between mt-2 text-xs text-muted">
+            <span>Level {currentLevel.level}</span>
+            <span>{nextLevel ? `${nextLevel.minXp} XP untuk Level ${nextLevel.level}` : 'Level Maksimum!'}</span>
+          </div>
+        </Card>
+
+        {/* Weekly bar chart */}
+        <Card className="p-5">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-sm font-extrabold text-ink">Minggu Ini</h2>
+            <TrendingUp className="w-4 h-4 text-primary" />
+          </div>
+          <div className="flex items-end justify-between gap-2" style={{ height: '120px' }}>
+            {weeklyData.map((d, i) => {
+              const barH = maxCompleted > 0 ? Math.round((d.completed / maxCompleted) * 100) : 0;
+              const isToday = d.date === today;
+              return (
+                <div key={i} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                  <div className="text-[10px] font-bold text-muted mb-1">{d.completed}</div>
+                  <div className="w-full flex items-end justify-center flex-1">
+                    <div
+                      className={`w-full rounded-t-xl transition-all duration-500 ${
+                        isToday ? 'bg-primary' : d.completed > 0 ? 'bg-primary/35' : 'bg-gray-100'
+                      }`}
+                      style={{ height: `${Math.max(barH, d.completed > 0 ? 15 : 5)}%` }}
+                    />
+                  </div>
+                  <span className={`text-[10px] font-bold shrink-0 ${isToday ? 'text-primary' : 'text-muted'}`}>
+                    {d.day}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </Card>
+
+        {/* Streak calendar preview */}
+        <Card className="p-5">
+          <h2 className="text-sm font-extrabold text-ink mb-4">Kalender Aktivitas (7 Hari Terakhir)</h2>
+          <div className="flex items-center gap-2 flex-wrap">
+            {weeklyData.map((d, i) => {
+              const isToday = d.date === today;
+              const completed = d.completed;
+              return (
+                <div
+                  key={i}
+                  className={`w-10 h-10 rounded-xl flex items-center justify-center text-xs font-bold border-2 ${
+                    isToday
+                      ? 'border-primary bg-primary text-white'
+                      : completed > 0
+                      ? 'border-primary/30 bg-primary/10 text-primary-dark'
+                      : 'border-gray-200 bg-gray-50 text-muted'
+                  }`}
+                  title={`${d.day}: ${completed} habit`}
+                >
+                  {completed > 0 ? '✓' : '○'}
+                </div>
+              );
+            })}
+          </div>
+          <div className="flex items-center gap-4 mt-4 text-xs">
+            <span className="flex items-center gap-1.5 text-muted"><span className="w-3 h-3 rounded-full bg-primary inline-block" />Selesai</span>
+            <span className="flex items-center gap-1.5 text-muted"><span className="w-3 h-3 rounded-full bg-gray-200 inline-block" />Terlewat</span>
+          </div>
+        </Card>
+      </div>
+    </AppLayout>
+  );
+}
