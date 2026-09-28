@@ -3,11 +3,14 @@ import {
   CheckCircle2, Circle, Flame, ShieldCheck, Sparkles,
   TrendingUp, Award, Smile, Meh, Frown, X, Star,
   Droplets, Footprints, Moon, HeartHandshake, Apple, PhoneOff,
+  Share2,
 } from 'lucide-react';
 import { useHabit } from '../../context/HabitContext';
 import { achievementsDB, getLevelFromXp, levels } from '../../data/habits';
 import Card from '../ui/Card';
 import Badge from '../ui/Badge';
+import Button from '../ui/Button';
+import ShareStreakModal from './ShareStreakModal';
 
 // ---- Category helpers ----
 const categoryIconMap = {
@@ -225,6 +228,8 @@ export default function DashboardContent() {
     weeklyData, completeHabit, uncompleteHabit,
   } = useHabit();
 
+  const [shareOpen, setShareOpen] = useState(false);
+
   const { habits, streak, xp, unlockedAchievements, user } = state;
   const activeHabits = habits.filter(h => h.active);
   const progressPct = totalHabits > 0 ? Math.round((completedToday / totalHabits) * 100) : 0;
@@ -310,6 +315,30 @@ export default function DashboardContent() {
           <p className="text-[10px] text-purple-500 mt-0.5">{currentLevel.name}</p>
         </Card>
       </div>
+
+      {/* === SHARE STREAK === */}
+      <Card className="p-4 sm:p-5 flex items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="p-2.5 rounded-xl bg-primary/10 text-primary shrink-0">
+            <Share2 className="w-5 h-5" />
+          </div>
+          <div className="min-w-0">
+            <h2 className="text-sm font-extrabold text-ink">Bagikan Streakmu</h2>
+            <p className="text-xs text-muted truncate">
+              Export kartu streak sebagai gambar & ajak temanmu.
+            </p>
+          </div>
+        </div>
+        <Button
+          variant="primary"
+          size="sm"
+          onClick={() => setShareOpen(true)}
+          className="gap-1.5 shrink-0"
+        >
+          <Share2 className="w-3.5 h-3.5" />
+          <span>Bagikan</span>
+        </Button>
+      </Card>
 
       {/* === TODAY'S PROGRESS BAR + XP === */}
       <Card className="p-4 sm:p-5">
@@ -452,6 +481,9 @@ export default function DashboardContent() {
           </div>
         </Card>
       )}
+
+      {/* === SHARE MODAL === */}
+      <ShareStreakModal open={shareOpen} onClose={() => setShareOpen(false)} />
     </div>
   );
 }
