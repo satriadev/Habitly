@@ -182,13 +182,19 @@ export default function Navbar() {
             </div>
 
             {/* Primary CTA */}
+            <Link
+              to="/login"
+              className="hidden lg:inline-flex items-center px-3 py-2 text-sm font-semibold text-ink/70 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
+            >
+              Masuk
+            </Link>
             <Button
               size="md"
               variant="primary"
-              onClick={() => navigate('/onboarding')}
+              onClick={() => navigate('/signup')}
               className="gap-2 text-xs sm:text-sm shadow-md"
             >
-              <span>Mulai Perjalanan</span>
+              <span>Daftar Gratis</span>
               <ArrowRight className="w-4 h-4" />
             </Button>
 
@@ -262,14 +268,26 @@ export default function Navbar() {
 
           <Button
             size="lg"
+            variant="secondary"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              navigate('/login');
+            }}
+            className="w-full gap-2 text-sm"
+          >
+            <span>Sudah Punya Akun? Masuk</span>
+          </Button>
+
+          <Button
+            size="lg"
             variant="primary"
             onClick={() => {
               setMobileMenuOpen(false);
-              navigate('/onboarding');
+              navigate('/signup');
             }}
             className="w-full gap-2 text-sm shadow-md"
           >
-            <span>Mulai Perjalanan Saya</span>
+            <span>Daftar Gratis</span>
             <ArrowRight className="w-4 h-4" />
           </Button>
         </div>

@@ -53,7 +53,7 @@ export default function HeroSection() {
               <Button
                 size="lg"
                 variant="primary"
-                onClick={() => navigate('/onboarding')}
+                onClick={() => navigate('/signup')}
                 className="w-full sm:w-auto gap-2.5 shadow-lg shadow-primary/20"
               >
                 <span>Mulai Perjalanan Saya</span>
@@ -68,6 +68,20 @@ export default function HeroSection() {
               >
                 <span>Lihat Cara Kerja</span>
               </Button>
+            </div>
+
+            {/* Sign-in for returning users */}
+            <div className="text-center lg:text-left">
+              <p className="text-sm text-muted">
+                Sudah punya akun?{' '}
+                <button
+                  type="button"
+                  onClick={() => navigate('/login')}
+                  className="font-bold text-primary hover:text-primary-dark underline underline-offset-2 transition-colors"
+                >
+                  Masuk di sini
+                </button>
+              </p>
             </div>
 
             {/* Student-centric Highlights */}

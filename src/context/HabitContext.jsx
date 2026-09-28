@@ -201,7 +201,7 @@ export function HabitProvider({ children }) {
     setState(prev => ({ ...prev, user: { ...prev.user, name } }));
   }, []);
 
-  // ---- Reset (for dev / testing) ----
+  // ---- Reset ----
   const resetAll = useCallback(() => {
     const fresh = getDefaultState();
     setState(fresh);

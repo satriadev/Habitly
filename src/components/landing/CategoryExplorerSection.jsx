@@ -87,7 +87,7 @@ export default function CategoryExplorerSection() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() => navigate('/onboarding')}
+              onClick={() => navigate('/signup')}
               className="shrink-0 gap-1.5"
             >
               <span>Pilih Pilar Ini</span>
@@ -128,7 +128,7 @@ export default function CategoryExplorerSection() {
                     Tingkat: {habit.difficulty}
                   </Badge>
                   <button
-                    onClick={() => navigate('/onboarding')}
+                    onClick={() => navigate('/signup')}
                     className="text-xs font-bold text-primary hover:text-primary-dark inline-flex items-center gap-1 group"
                   >
                     <span>Mulai Habit</span>

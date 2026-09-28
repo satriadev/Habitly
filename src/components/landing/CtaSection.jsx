@@ -27,7 +27,7 @@ export default function CtaSection() {
           <Button
             size="lg"
             variant="primary"
-            onClick={() => navigate('/onboarding')}
+            onClick={() => navigate('/signup')}
             className="w-full sm:w-auto gap-2.5 text-base shadow-xl shadow-primary/25 px-8 py-4"
           >
             <span>Mulai Perjalanan Saya Sekarang</span>

@@ -8,6 +8,51 @@ import {
 import { useHabit } from '../../context/HabitContext';
 import { getLevelFromXp } from '../../data/habits';
 import { useAccessibility } from '../../context/AccessibilityContext';
+import { clearSession } from '../../data/dummyAccounts';
+
+// ---- Logout confirmation modal ----
+function LogoutModal({ open, onClose, onConfirm }) {
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[60] flex items-center justify-center p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Konfirmasi logout"
+      onClick={onClose}
+    >
+      <div
+        className="bg-white rounded-3xl p-6 sm:p-8 w-full max-w-sm shadow-2xl text-center"
+        onClick={e => e.stopPropagation()}
+      >
+        <div className="w-14 h-14 mx-auto rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center mb-4">
+          <LogOut className="w-6 h-6 text-rose-500" />
+        </div>
+        <h2 className="text-lg font-extrabold text-ink">Yakin ingin logout?</h2>
+        <p className="text-sm text-muted mt-2 leading-relaxed">
+          Kamu akan kembali ke halaman utama. Data demo di browser ini akan direset
+          agar perjalanan bisa dimulai dari awal.
+        </p>
+
+        <div className="flex gap-3 mt-6">
+          <button
+            onClick={onClose}
+            className="flex-1 py-3 rounded-2xl text-sm font-bold border border-gray-200 bg-white text-ink hover:bg-gray-50 transition-colors"
+          >
+            Batal
+          </button>
+          <button
+            onClick={onConfirm}
+            className="flex-1 py-3 rounded-2xl text-sm font-bold bg-rose-500 text-white hover:bg-rose-600 shadow-sm transition-colors"
+          >
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 // ---- Nav items ----
 const navItems = [
@@ -20,9 +65,9 @@ const navItems = [
 ];
 
 // ---- Sidebar for desktop ----
-function Sidebar({ activePath }) {
+function Sidebar({ activePath, onOpenLogout }) {
   const navigate = useNavigate();
-  const { state, resetAll } = useHabit();
+  const { state } = useHabit();
   const { streak, xp, user } = state;
   const level = getLevelFromXp(xp);
 
@@ -104,11 +149,11 @@ function Sidebar({ activePath }) {
           <span>Aksesibilitas</span>
         </Link>
         <button
-          onClick={() => { if (confirm('Reset semua data Habitly?')) resetAll(); }}
+          onClick={onOpenLogout}
           className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-rose-500 hover:bg-rose-50 transition-colors"
         >
           <LogOut className="w-4 h-4" />
-          <span>Reset Data</span>
+          <span>Logout</span>
         </button>
       </div>
     </aside>
@@ -188,8 +233,8 @@ function MobileHeader({ onMenuOpen }) {
 }
 
 // ---- Mobile Drawer ----
-function MobileDrawer({ isOpen, onClose, activePath }) {
-  const { state, resetAll } = useHabit();
+function MobileDrawer({ isOpen, onClose, activePath, onOpenLogout }) {
+  const { state } = useHabit();
   const { user, streak, xp } = state;
   const level = getLevelFromXp(xp);
 
@@ -256,11 +301,11 @@ function MobileDrawer({ isOpen, onClose, activePath }) {
             <span>Aksesibilitas</span>
           </Link>
           <button
-            onClick={() => { if (confirm('Reset semua data Habitly?')) { resetAll(); onClose(); } }}
+            onClick={onOpenLogout}
             className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-rose-500 hover:bg-rose-50 transition-colors"
           >
             <LogOut className="w-4 h-4" />
-            <span>Reset Data</span>
+            <span>Logout</span>
           </button>
         </div>
       </div>
@@ -271,18 +316,29 @@ function MobileDrawer({ isOpen, onClose, activePath }) {
 // ---- Main AppLayout ----
 export default function AppLayout({ children }) {
   const location = useLocation();
+  const navigate = useNavigate();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [logoutOpen, setLogoutOpen] = useState(false);
+  const { resetAll } = useHabit();
+
+  const handleLogout = () => {
+    setLogoutOpen(false);
+    clearSession();
+    navigate('/', { replace: true });
+    setTimeout(() => resetAll(), 0);
+  };
 
   return (
     <div className="min-h-screen bg-bg flex">
       {/* Desktop sidebar */}
-      <Sidebar activePath={location.pathname} />
+      <Sidebar activePath={location.pathname} onOpenLogout={() => setLogoutOpen(true)} />
 
       {/* Mobile drawer */}
       <MobileDrawer
         isOpen={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         activePath={location.pathname}
+        onOpenLogout={() => { setDrawerOpen(false); setLogoutOpen(true); }}
       />
 
       {/* Main content area */}
@@ -300,6 +356,13 @@ export default function AppLayout({ children }) {
         {/* Mobile bottom nav */}
         <BottomNav activePath={location.pathname} />
       </div>
+
+      {/* Logout confirmation */}
+      <LogoutModal
+        open={logoutOpen}
+        onClose={() => setLogoutOpen(false)}
+        onConfirm={handleLogout}
+      />
     </div>
   );
 }
