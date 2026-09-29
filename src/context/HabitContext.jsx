@@ -56,6 +56,21 @@ function saveToStorage(state) {
   }
 }
 
+// Fill the past `days` consecutive days (ending yesterday) with the given habit ids,
+// so the demo streak has a real activity history and today stays open to complete.
+function backfillLog(prevLog, habitIds, days) {
+  if (!habitIds.length) return prevLog;
+  const log = { ...prevLog };
+  const now = new Date();
+  for (let i = 0; i < days; i++) {
+    const d = new Date(now);
+    d.setDate(now.getDate() - (i + 1));
+    const ds = d.toISOString().split('T')[0];
+    log[ds] = habitIds;
+  }
+  return log;
+}
+
 export function HabitProvider({ children }) {
   const [state, setState] = useState(() => loadFromStorage());
   const [toast, setToast] = useState(null); // { type, message }
@@ -73,15 +88,25 @@ export function HabitProvider({ children }) {
 
   // ---- Set streak (demo: 99 days) ----
   const setStreak = useCallback((days) => {
-    setState(prev => ({
-      ...prev,
-      streak: {
-        ...prev.streak,
-        current: days,
-        longest: Math.max(prev.streak.longest, days),
-        lastActiveDate: getToday(),
-      },
-    }));
+    setState(prev => {
+      const habitIds = prev.habits.filter(h => h.active).map(h => h.id);
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      const yesterdayStr = yesterday.toISOString().split('T')[0];
+      return {
+        ...prev,
+        completionLog: backfillLog(prev.completionLog, habitIds, days),
+        streak: {
+          ...prev.streak,
+          current: days,
+          longest: Math.max(prev.streak.longest, days),
+          lastActiveDate: yesterdayStr,
+        },
+        unlockedAchievements: [
+          ...new Set([...prev.unlockedAchievements, ...achievementsDB.map(a => a.id)]),
+        ],
+      };
+    });
   }, []);
 
   // ---- Onboarding complete ----
@@ -93,6 +118,11 @@ export function HabitProvider({ children }) {
         completedStreak: 0,
         active: true,
       }));
+      const days = 99;
+      const yesterday = new Date();
+      yesterday.setDate(yesterday.getDate() - 1);
+      const yesterdayStr = yesterday.toISOString().split('T')[0];
+      const habitIds = newHabits.map(h => h.id);
       return {
         ...prev,
         user: {
@@ -103,8 +133,17 @@ export function HabitProvider({ children }) {
           onboardingDone: true,
         },
         habits: newHabits,
+        completionLog: backfillLog(prev.completionLog, habitIds, days),
         xp: 0,
-        streak: prev.streak,
+        streak: {
+          ...prev.streak,
+          current: days,
+          longest: Math.max(prev.streak.longest, days),
+          lastActiveDate: yesterdayStr,
+        },
+        unlockedAchievements: [
+          ...new Set([...prev.unlockedAchievements, ...achievementsDB.map(a => a.id)]),
+        ],
       };
     });
   }, []);
