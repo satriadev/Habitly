@@ -31,9 +31,9 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Cara Kerja', href: '#how-it-works' },
+    { name: 'Mengapa Habitly', href: '#problem' },
     { name: 'Kategori', href: '#categories' },
     { name: 'Streak Shield', href: '#streak-shield' },
-    { name: 'Mengapa Habitly', href: '#problem' },
   ];
 
   const handleNavClick = (e, href) => {

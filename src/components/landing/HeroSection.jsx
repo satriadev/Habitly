@@ -35,11 +35,10 @@ export default function HeroSection() {
 
             {/* Subtext */}
             <p className="text-base sm:text-lg text-muted max-w-2xl mx-auto leading-relaxed">
-              Habitly membantu mahasiswa membangun rutinitas sehat melalui{' '}
+              Habitly siap membantu membangun rutinitas sehatmu melalui{' '}
               <span className="font-semibold text-ink">micro-habits realistis</span>,{' '}
               <span className="font-semibold text-ink">daily check-in</span>, dan{' '}
-              <span className="font-semibold text-ink">smart streak</span> tanpa rasa terbebani
-              ketika jadwal kuliah dan deadline tugasmu berubah.
+              <span className="font-semibold text-ink">smart streak</span>.
             </p>
 
             {/* Action Buttons */}

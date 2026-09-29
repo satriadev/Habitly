@@ -87,8 +87,7 @@ export default function SignUp() {
               Buat Akun Habitly
             </h1>
             <p className="text-sm text-muted">
-              Isi nama kamu, nanti akan otomatis tampil di dashboard sebagai panggilan
-              perjalanan sehatmu.
+             Ayo mulai perjalanan hidup sehatmu bersama kami!
             </p>
           </div>
 
@@ -210,11 +209,6 @@ export default function SignUp() {
                 <span>Buat Akun & Mulai</span>
               </Button>
             </form>
-
-            <p className="text-[11px] text-muted leading-relaxed text-center">
-              Akun dibuat secara lokal untuk keperluan demo prototype. Data tersimpan
-              di browser kamu masing-masing.
-            </p>
           </div>
 
           {/* Switch to login */}
