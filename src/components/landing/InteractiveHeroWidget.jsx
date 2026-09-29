@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  Check,
   CheckCircle2,
   Circle,
   Flame,
@@ -11,6 +12,7 @@ import {
   Meh,
   Frown,
   Award,
+  MoveDown,
 } from 'lucide-react';
 import Card from '../ui/Card';
 import Badge from '../ui/Badge';
@@ -108,8 +110,9 @@ export default function InteractiveHeroWidget() {
         {/* Micro-habit card item (Interactive Check-in) */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-muted">
-              Coba Klik Micro-Habit Ini 👇
+            <span className="text-xs font-bold uppercase tracking-wider text-muted inline-flex items-center gap-1">
+              Coba Klik Micro-Habit Ini
+              <MoveDown className="w-3.5 h-3.5 text-primary animate-bounce" />
             </span>
             <span className="text-xs text-primary font-medium flex items-center gap-1">
               <Sparkles className="w-3 h-3" />
@@ -159,13 +162,13 @@ export default function InteractiveHeroWidget() {
             </div>
 
             <span
-              className={`text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 transition-colors ${
+              className={`text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 transition-colors inline-flex items-center gap-1 ${
                 completed
                   ? 'bg-primary text-white'
                   : 'bg-gray-100 text-ink/70 group-hover:bg-primary/10'
               }`}
             >
-              {completed ? '✓ Selesai' : 'Centang'}
+              {completed ? (<><Check className="w-3.5 h-3.5" /> Selesai</>) : 'Centang'}
             </span>
           </div>
 
@@ -174,7 +177,7 @@ export default function InteractiveHeroWidget() {
             <div className="p-3.5 bg-emerald-50/70 border border-emerald-100 rounded-2xl animate-in fade-in duration-300">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-bold text-emerald-900">
-                  🎉 Bagus sekali! Bagaimana rasanya?
+                  Feedback
                 </span>
                 <span className="text-[11px] font-semibold text-emerald-700 bg-white px-2 py-0.5 rounded-full border border-emerald-200">
                   Total XP: {xp}
@@ -214,7 +217,6 @@ export default function InteractiveHeroWidget() {
             <Award className="w-3.5 h-3.5 text-primary" />
             Level 3 • Consistent
           </span>
-          <span className="italic">Widget interaktif langsung berfungsi</span>
         </div>
       </div>
     </div>

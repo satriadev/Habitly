@@ -11,11 +11,11 @@ import {
   EyeOff,
 } from 'lucide-react';
 import { useHabit } from '../context/HabitContext';
-import { DUMMY_ACCOUNTS, findAccountByIdentifier, setSession } from '../data/dummyAccounts';
+import { DUMMY_ACCOUNTS, setSession } from '../data/dummyAccounts';
 import Button from '../components/ui/Button';
 
 export default function Login() {
-  const { state, updateUserName } = useHabit();
+  const { state, updateUserName, setStreak } = useHabit();
   const navigate = useNavigate();
 
   const [identifier, setIdentifier] = useState('');
@@ -23,31 +23,30 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
 
-  const handleAuthSuccess = (account) => {
-    updateUserName(account.name);
-    setSession(account);
+  const completeLogin = (name) => {
+    setError('');
+    updateUserName(name);
+    setStreak(99);
+    setSession({ id: 'guest', name, username: name.toLowerCase().replace(/\s+/g, '') });
     navigate(state.user.onboardingDone ? '/dashboard' : '/onboarding', { replace: true });
   };
 
   const handleLogin = (e) => {
     e.preventDefault();
-    const account = findAccountByIdentifier(identifier);
-    if (!account) {
-      setError('Akun tidak ditemukan. Periksa username/email kamu.');
+    const name = identifier.trim();
+    if (!name) {
+      setError('Masukkan nama dulu ya.');
       return;
     }
-    if (account.password !== password) {
-      setError('Password salah. Coba lagi.');
+    if (!password) {
+      setError('Masukkan password (bebas, selama kamu ingat).');
       return;
     }
-    handleAuthSuccess(account);
+    completeLogin(name);
   };
 
   const handleQuickLogin = (account) => {
-    setIdentifier(account.username);
-    setPassword(account.password);
-    setError('');
-    handleAuthSuccess(account);
+    completeLogin(account.name);
   };
 
   return (
@@ -73,16 +72,11 @@ export default function Login() {
         <div className="w-full max-w-xl space-y-6">
           {/* Intro */}
           <div className="text-center space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-primary uppercase tracking-wide">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Selamat Datang Kembali</span>
-            </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-ink">
               Masuk ke Habitly
             </h1>
             <p className="text-sm text-muted">
-              Lanjutkan perjalanan kebiasaan sehatmu. Nama akun akan otomatis
-              terpasang di dashboard.
+              Lanjutkan perjalanan kebiasaan sehatmu!
             </p>
           </div>
 
@@ -92,7 +86,7 @@ export default function Login() {
               {/* Identifier */}
               <div>
                 <label htmlFor="identifier" className="block text-xs font-bold text-ink mb-1.5">
-                  Username atau Email
+                  Nama
                 </label>
                 <div className="flex items-center gap-2 px-3.5 py-3 rounded-xl border-2 border-gray-200 focus-within:border-primary bg-white transition-colors">
                   <User className="w-4 h-4 text-muted shrink-0" />
@@ -101,7 +95,7 @@ export default function Login() {
                     type="text"
                     value={identifier}
                     onChange={(e) => { setIdentifier(e.target.value); setError(''); }}
-                    placeholder="mis. satria"
+                    placeholder="mis. Satria"
                     autoComplete="username"
                     className="w-full text-sm text-ink placeholder:text-gray-400 focus:outline-none"
                   />
@@ -147,41 +141,6 @@ export default function Login() {
                 <span>Masuk</span>
               </Button>
             </form>
-
-            {/* Divider */}
-            <div className="flex items-center gap-3 text-xs text-muted">
-              <span className="flex-1 h-px bg-gray-200" />
-              <span className="font-semibold">atau coba akun dummy</span>
-              <span className="flex-1 h-px bg-gray-200" />
-            </div>
-
-            {/* Dummy accounts */}
-            <div className="space-y-2">
-              <p className="text-[11px] font-bold text-muted uppercase tracking-wider pl-1">
-                Akun Demo
-              </p>
-              {DUMMY_ACCOUNTS.map((acc) => (
-                <button
-                  key={acc.id}
-                  type="button"
-                  onClick={() => handleQuickLogin(acc)}
-                  className="w-full flex items-center gap-3 p-3.5 rounded-2xl border-2 border-gray-200 bg-white hover:border-primary hover:bg-primary/5 transition-all text-left"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-emerald-500 flex items-center justify-center text-white font-bold text-sm shrink-0">
-                    {acc.name.charAt(0).toUpperCase()}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-sm font-bold text-ink truncate">{acc.name}</div>
-                    <div className="text-[11px] text-muted truncate">
-                      @{acc.username} {acc.goalLabel && `· ${acc.goalLabel}`}
-                    </div>
-                  </div>
-                  <div className="text-xs font-bold text-primary bg-primary/10 px-2.5 py-1 rounded-lg shrink-0">
-                    Masuk
-                  </div>
-                </button>
-              ))}
-            </div>
           </div>
 
           {/* Switch to signup */}

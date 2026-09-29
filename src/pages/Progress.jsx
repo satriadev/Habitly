@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { TrendingUp, Flame, ShieldCheck, Target, Calendar, Share2 } from 'lucide-react';
+import { TrendingUp, Flame, ShieldCheck, Target, Calendar, Share2, Check, Circle } from 'lucide-react';
 import { useHabit } from '../context/HabitContext';
 import { getLevelFromXp, levels } from '../data/habits';
 import AppLayout from '../components/navigation/AppLayout';
@@ -152,7 +152,7 @@ export default function Progress() {
                   }`}
                   title={`${d.day}: ${completed} habit`}
                 >
-                  {completed > 0 ? '✓' : '○'}
+                  {completed > 0 ? <Check className="w-5 h-5" /> : <Circle className="w-5 h-5" />}
                 </div>
               );
             })}

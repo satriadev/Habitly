@@ -31,9 +31,9 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Cara Kerja', href: '#how-it-works' },
+    { name: 'Mengapa Habitly', href: '#problem' },
     { name: 'Kategori', href: '#categories' },
     { name: 'Streak Shield', href: '#streak-shield' },
-    { name: 'Mengapa Habitly', href: '#problem' },
   ];
 
   const handleNavClick = (e, href) => {
@@ -120,7 +120,7 @@ export default function Navbar() {
                       className="text-gray-400 hover:text-ink text-xs"
                       aria-label="Tutup panel aksesibilitas"
                     >
-                      ✕
+                      <X className="w-4 h-4" />
                     </button>
                   </div>
 

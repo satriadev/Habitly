@@ -1,6 +1,12 @@
 import { forwardRef } from 'react';
 import { useHabit } from '../../context/HabitContext';
 import { getLevelFromXp } from '../../data/habits';
+import {
+  Check, CheckCircle2, Circle, Flame, ShieldCheck, Sparkles,
+  TrendingUp, Award, Smile, Meh, Frown, X, Star,
+  Droplets, Footprints, Moon, HeartHandshake, Apple, PhoneOff,
+  Share2,
+} from 'lucide-react';
 
 const WIDTH = 1080;
 const HEIGHT = 1080;
@@ -40,24 +46,28 @@ const StreakShareCard = forwardRef(function StreakShareCard(props, ref) {
       {/* Header */}
       <div className="relative flex items-center justify-between">
         <div className="flex items-center gap-6">
-          <div className="w-20 h-20 rounded-3xl bg-gradient-to-br from-primary to-emerald-500 flex items-center justify-center text-white font-black text-4xl shadow-sm">
-            H
-          </div>
+          <img
+                src="/src/assets/Logo.png"
+                alt="Habitly Logo"
+                className="w-32 object-contain"
+                onError={(e) => {
+                  e.target.style.display = 'none';
+                  e.target.nextSibling.style.display = 'flex';
+                }}
+              />
           <div>
-            <div className="text-4xl font-black text-ink leading-none">Habitly</div>
             <div className="text-lg text-muted mt-2">Small habits. Better days.</div>
           </div>
         </div>
         <div className="text-right text-base text-muted leading-relaxed">
           {dateStr}<br />
-          <span className="text-primary font-bold">INVENTION 2026</span>
         </div>
       </div>
 
       {/* Main streak */}
       <div className="relative flex-1 flex flex-col items-center justify-center py-10">
-        <div className="text-[88px] leading-none">{streak.current > 0 ? '🔥' : '🌱'}</div>
         <div className="mt-6 flex items-end gap-4">
+          <Flame className="w-64 h-64 text-amber-500 fill-amber-500" />
           <span className="text-[180px] leading-none font-black text-ink">{streak.current}</span>
           <span className="text-5xl font-extrabold text-primary pb-8">hari</span>
         </div>
@@ -93,7 +103,7 @@ const StreakShareCard = forwardRef(function StreakShareCard(props, ref) {
                       : 'border-gray-200 bg-gray-50 text-gray-300'
                   }`}
                 >
-                  {d.completed > 0 ? '✓' : '○'}
+                  {d.completed > 0 ? <Check className="w-7 h-7" /> : <Circle className="w-7 h-7" />}
                 </div>
               </div>
             );
@@ -105,7 +115,7 @@ const StreakShareCard = forwardRef(function StreakShareCard(props, ref) {
       <div className="relative mt-10 pt-8 border-t border-gray-100 flex items-center justify-between">
         <div className="text-lg text-ink">
           <span className="font-extrabold">{user.name}</span>
-          <span className="text-muted"> telah menyelesaikan {totalCompleted} kebiasaan sehat ✨</span>
+          <span className="text-muted"> telah menyelesaikan {totalCompleted} kebiasaan sehat <Sparkles className="inline w-5 h-5 text-amber-500 align-text-bottom" /></span>
         </div>
         <div className="text-base font-bold text-primary">
           Mulai Kebiasaanmu Juga →

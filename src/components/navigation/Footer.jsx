@@ -10,33 +10,26 @@ export default function Footer() {
           {/* Brand & Concept */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
-                <img
-                  src="/src/assets/Logo.png"
-                  alt="Habitly Logo"
-                  className="w-7 h-7 object-contain"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    e.target.nextSibling.style.display = 'flex';
-                  }}
-                />
-                <span className="hidden text-primary font-bold">H</span>
-              </div>
-              <div>
-                <span className="text-xl font-black text-ink tracking-tight">Habitly</span>
-                <span className="block text-[11px] text-muted">Healthy Habit Journey for Students</span>
-              </div>
+              <div className="flex flex-col">
+              <img
+                src="/src/assets/Logo.png"
+                alt="Habitly Logo"
+                className="w-32 object-contain"
+                onError={(e) => {
+                  e.target.style.display = 'none';
+                  e.target.nextSibling.style.display = 'flex';
+                }}
+              />
+              <span className="text-[11px] text-muted tracking-tight hidden sm:block">
+                Small habits. Better days.
+              </span>
+            </div>
             </div>
 
             <p className="text-sm text-muted max-w-sm leading-relaxed">
               Website pendamping kebiasaan sehat untuk mahasiswa. Membangun rutinitas bertahap melalui
               micro-habits, smart streak, dan konsistensi yang fleksibel.
             </p>
-
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-primary/10 text-primary-dark text-xs font-semibold">
-              <Award className="w-4 h-4 text-primary" />
-              <span>INVENTION 2026 Web Design Competition</span>
-            </div>
           </div>
 
           {/* Navigasi Cepat */}
@@ -74,36 +67,20 @@ export default function Footer() {
               Pilar Kesehatan
             </h4>
             <ul className="space-y-2 text-sm text-muted">
-              <li>💧 Hidrasi Harian</li>
-              <li>🚶 Aktivitas Fisik</li>
-              <li>😴 Kualitas Tidur</li>
-              <li>🧘 Kesejahteraan Mental</li>
-              <li>🥗 Nutrisi Seimbang</li>
-              <li>📱 Manajemen Layar</li>
+              <li>Hidrasi Harian</li>
+              <li>Aktivitas Fisik</li>
+              <li>Kualitas Tidur</li>
+              <li>Kesejahteraan Mental</li>
+              <li>Nutrisi Seimbang</li>
+              <li>Manajemen Layar</li>
             </ul>
-          </div>
-
-          {/* Kepatuhan & Subtema */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-muted">
-              Informasi Lomba
-            </h4>
-            <p className="text-xs text-muted leading-relaxed">
-              <strong>Subtema:</strong> Designing a Healthier Society Through the Web
-            </p>
-            <p className="text-xs text-muted leading-relaxed">
-              <strong>Target Pengguna:</strong> Mahasiswa usia 18–24 tahun dengan jadwal dinamis.
-            </p>
-            <p className="text-xs text-muted leading-relaxed">
-              <strong>Arsitektur:</strong> Static Web &bull; Client-side State &bull; LocalStorage
-            </p>
           </div>
         </div>
 
         {/* Disclaimer Medis & Hak Cipta */}
         <div className="pt-8 border-t border-gray-100 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted">
           <p className="max-w-2xl text-center md:text-left leading-relaxed">
-            <strong>Catatan Edukatif:</strong> Habitly bukan merupakan aplikasi diagnosis medis dan
+            <strong>Catatan:</strong> Habitly bukan merupakan aplikasi diagnosis medis dan
             tidak menyediakan diagnosis atau instruksi klinis. Konten kebiasaan ditujukan sebagai edukasi
             dan panduan gaya hidup sehat harian.
           </p>

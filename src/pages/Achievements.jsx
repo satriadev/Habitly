@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { Check, Lock, Trophy } from 'lucide-react';
 import { useHabit } from '../context/HabitContext';
 import { achievementsDB } from '../data/habits';
 import AppLayout from '../components/navigation/AppLayout';
@@ -38,7 +39,7 @@ export default function Achievements() {
               <div className="text-2xl font-black text-primary">{unlockedAchievements.length}</div>
               <div className="text-xs font-bold text-primary-dark">Badge Diraih</div>
             </div>
-            <div className="text-4xl">🏆</div>
+            <Trophy className="w-10 h-10 text-primary" />
           </div>
           <div className="mt-3 w-full h-2 bg-primary/10 rounded-full overflow-hidden">
             <div
@@ -62,11 +63,11 @@ export default function Achievements() {
                 }`}
               >
                 <div
-                  className={`text-3xl w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 ${
+                  className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 ${
                     isUnlocked ? 'bg-primary/10' : 'bg-gray-100 grayscale'
                   }`}
                 >
-                  {ach.icon}
+                  <ach.icon className={`w-7 h-7 ${isUnlocked ? 'text-primary-dark' : 'text-gray-400'}`} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2 mb-1">
@@ -82,12 +83,14 @@ export default function Achievements() {
                   <p className="text-xs text-muted leading-relaxed">{ach.description}</p>
                   {isUnlocked && (
                     <div className="mt-2">
-                      <Badge variant="success" size="sm">✓ Terbuka</Badge>
+                      <Badge variant="success" size="sm" icon={Check}>Terbuka</Badge>
                     </div>
                   )}
                   {!isUnlocked && (
                     <div className="mt-2">
-                      <span className="text-[10px] text-muted">🔒 Belum terbuka</span>
+                      <span className="text-[10px] text-muted inline-flex items-center gap-1">
+                        <Lock className="w-3 h-3" /> Belum terbuka
+                      </span>
                     </div>
                   )}
                 </div>

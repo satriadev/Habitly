@@ -277,18 +277,15 @@ export const studentPainPoints = [
     quote: 'Jadwal kuliah sering berubah, kadang ada kelas pengganti atau tugas kelompok mendadak. Rutinitas saya jadi gampang berantakan.',
     author: 'Raka, 20 th',
     major: 'Teknik Informatika - Semester 5',
-    emoji: '📚',
   },
   {
     quote: 'Pernah pakai habit tracker biasa, tapi begitu streak putus gara-gara begadang nugas, saya langsung malas buka aplikasinya lagi.',
     author: 'Nadia, 19 th',
     major: 'Ilmu Komunikasi - Semester 3',
-    emoji: '😴',
   },
   {
     quote: 'Target sehat seperti minum 3 liter atau olahraga tiap hari terasa terlalu berat. Saya butuh langkah yang bisa saya mulai tanpa stres.',
     author: 'Dimas, 21 th',
     major: 'Manajemen - Semester 7',
-    emoji: '💧',
   },
 ];

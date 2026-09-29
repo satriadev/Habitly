@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import {
   Home, BookOpen, TrendingUp, Trophy, Library, User,
-  Bell, Menu, X, Settings, LogOut, Sparkles, Star,
+  Bell, Menu, X, Settings, LogOut, Sparkles, Star, Flame,
   ChevronRight, ShieldCheck,
 } from 'lucide-react';
 import { useHabit } from '../../context/HabitContext';
@@ -31,8 +31,7 @@ function LogoutModal({ open, onClose, onConfirm }) {
         </div>
         <h2 className="text-lg font-extrabold text-ink">Yakin ingin logout?</h2>
         <p className="text-sm text-muted mt-2 leading-relaxed">
-          Kamu akan kembali ke halaman utama. Data demo di browser ini akan direset
-          agar perjalanan bisa dimulai dari awal.
+          Kamu tetap bisa melanjutkan perjalanan sehatmu!
         </p>
 
         <div className="flex gap-3 mt-6">
@@ -75,19 +74,17 @@ function Sidebar({ activePath, onOpenLogout }) {
     <aside className="hidden lg:flex flex-col w-64 xl:w-72 bg-white border-r border-gray-100 h-screen sticky top-0 overflow-y-auto">
       {/* Brand */}
       <div className="p-6 border-b border-gray-100">
-        <button onClick={() => navigate('/')} className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center group-hover:scale-105 transition-transform">
+        <button onClick={() => navigate('/')} className="flex flex-col items-center group">
             <img
-              src="/src/assets/Logo.png"
-              alt="Habitly"
-              className="w-8 h-8 object-contain"
-              onError={e => { e.target.style.display = 'none'; }}
-            />
-          </div>
-          <div>
-            <div className="font-extrabold text-ink text-base leading-none">Habitly</div>
+                src="/src/assets/Logo.png"
+                alt="Habitly Logo"
+                className="w-32 object-contain"
+                onError={(e) => {
+                  e.target.style.display = 'none';
+                  e.target.nextSibling.style.display = 'flex';
+                }}
+              />
             <div className="text-[11px] text-muted">Small habits. Better days.</div>
-          </div>
         </button>
       </div>
 
@@ -109,7 +106,7 @@ function Sidebar({ activePath, onOpenLogout }) {
         {/* Streak mini badge */}
         {streak.current > 0 && (
           <div className="mt-2 flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-100">
-            <span className="text-lg">🔥</span>
+            <Flame className="w-5 h-5 text-amber-500 fill-amber-500" />
             <div>
               <div className="text-xs font-bold text-amber-800">{streak.current} Hari Streak</div>
               <div className="text-[10px] text-amber-600">Shield: {streak.shieldsAvailable}/2</div>
@@ -209,16 +206,15 @@ function MobileHeader({ onMenuOpen }) {
   return (
     <header className="lg:hidden sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-gray-100 px-4 py-3 flex items-center justify-between">
       <div className="flex items-center gap-2.5">
-        <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center">
-          <img src="/src/assets/Logo.png" alt="Habitly" className="w-6 h-6 object-contain" onError={e => { e.target.style.display = 'none'; }} />
-        </div>
-        <div>
-          <div className="font-extrabold text-ink text-sm leading-none">Habitly</div>
-          <div className="flex items-center gap-1">
-            <Star className="w-2.5 h-2.5 text-primary fill-primary" />
-            <span className="text-[10px] text-primary font-semibold">Lv.{level.level} {level.name}</span>
-          </div>
-        </div>
+       <img
+          src="/src/assets/Logo.png"
+          alt="Habitly Logo"
+          className="w-24 object-contain"
+          onError={(e) => {
+            e.target.style.display = 'none';
+            e.target.nextSibling.style.display = 'flex';
+          }}
+        />
       </div>
       <div className="flex items-center gap-2">
         <Link to="/notifications" className="p-2 rounded-xl text-ink/70 hover:bg-gray-100 transition-colors">

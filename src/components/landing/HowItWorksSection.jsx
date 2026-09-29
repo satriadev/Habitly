@@ -26,9 +26,6 @@ export default function HowItWorksSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary-dark text-xs font-bold tracking-wide uppercase">
-            <span>Alur Perjalanan</span>
-          </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
             Bagaimana Habitly Bekerja
           </h2>
@@ -67,32 +64,9 @@ export default function HowItWorksSection() {
                     </p>
                   </div>
                 </div>
-
-                <div className="pt-4 mt-4 border-t border-gray-100 flex items-center text-xs font-semibold text-primary opacity-0 group-hover:opacity-100 transition-opacity">
-                  <span>Pelajari langkah ini</span>
-                  <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                </div>
               </Card>
             );
           })}
-        </div>
-
-        {/* Bottom Callout Banner */}
-        <div className="bg-emerald-900 text-white rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xl">
-          <div className="space-y-1 text-center sm:text-left">
-            <h4 className="text-lg font-bold">
-              "Saya tidak perlu mengubah semuanya hari ini."
-            </h4>
-            <p className="text-sm text-emerald-200">
-              Cukup mulai dari 1 tindakan kecil. Biarkan konsistensi bertumbuh bersama Habitly.
-            </p>
-          </div>
-          <a
-            href="#categories"
-            className="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-white text-sm font-semibold rounded-xl transition-colors shrink-0 shadow-md"
-          >
-            Lihat Contoh Micro-Habits
-          </a>
         </div>
       </div>
     </section>

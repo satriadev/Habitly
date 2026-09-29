@@ -17,7 +17,7 @@ import { createAccount, getAccounts, setSession } from '../data/dummyAccounts';
 import Button from '../components/ui/Button';
 
 export default function SignUp() {
-  const { updateUserName } = useHabit();
+  const { updateUserName, setStreak } = useHabit();
   const navigate = useNavigate();
 
   const [name, setName] = useState('');
@@ -52,6 +52,7 @@ export default function SignUp() {
     const account = createAccount({ name, email, username, password });
     setSession(account);
     updateUserName(account.name);
+    setStreak(99);
     navigate('/onboarding', { replace: true });
   };
 
@@ -82,16 +83,11 @@ export default function SignUp() {
         <div className="w-full max-w-xl space-y-6">
           {/* Intro */}
           <div className="text-center space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-primary uppercase tracking-wide">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Mulai Perjalananmu</span>
-            </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-ink">
               Buat Akun Habitly
             </h1>
             <p className="text-sm text-muted">
-              Isi nama kamu — nanti otomatis tampil di dashboard sebagai panggilan
-              perjalanan sehatmu.
+             Ayo mulai perjalanan hidup sehatmu bersama kami!
             </p>
           </div>
 
@@ -213,11 +209,6 @@ export default function SignUp() {
                 <span>Buat Akun & Mulai</span>
               </Button>
             </form>
-
-            <p className="text-[11px] text-muted leading-relaxed text-center">
-              Akun dibuat secara lokal untuk keperluan demo prototype. Data tersimpan
-              di browser kamu masing-masing.
-            </p>
           </div>
 
           {/* Switch to login */}

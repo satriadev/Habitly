@@ -131,7 +131,9 @@ export default function ProfilePage() {
                   className="flex items-center gap-2 px-3 py-2 rounded-xl bg-primary/10 border border-primary/20 text-xs font-bold text-primary-dark"
                   title={ach.description}
                 >
-                  <span>{ach.icon}</span>
+                  <span className="flex items-center">
+                    <ach.icon className="w-4 h-4" />
+                  </span>
                   <span>{ach.title}</span>
                 </div>
               ))}

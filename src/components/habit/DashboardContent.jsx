@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import {
-  CheckCircle2, Circle, Flame, ShieldCheck, Sparkles,
+  Check, CheckCircle2, Circle, Flame, ShieldCheck, Sparkles,
   TrendingUp, Award, Smile, Meh, Frown, X, Star,
   Droplets, Footprints, Moon, HeartHandshake, Apple, PhoneOff,
+  Hand, PartyPopper, Sprout,
   Share2,
 } from 'lucide-react';
 import { useHabit } from '../../context/HabitContext';
@@ -80,7 +81,9 @@ function ReflectionModal({ habit, onClose }) {
         </button>
 
         <div className="text-center space-y-3 mb-6">
-          <div className="text-4xl">🎉</div>
+          <div className="flex justify-center">
+            <PartyPopper className="w-10 h-10 text-primary" />
+          </div>
           <div>
             <h3 className="text-lg font-extrabold text-ink">Habit Selesai!</h3>
             <p className="text-sm text-muted mt-1 line-clamp-2">"{habit.title}"</p>
@@ -116,9 +119,14 @@ function ReflectionModal({ habit, onClose }) {
 
         <button
           onClick={onClose}
-          className="w-full py-3.5 bg-primary text-white rounded-2xl font-bold text-sm hover:bg-primary-dark transition-colors"
+          className="w-full py-3.5 bg-primary text-white rounded-2xl font-bold text-sm hover:bg-primary-dark transition-colors flex items-center justify-center gap-2"
         >
-          {mood ? 'Simpan Refleksi ✓' : 'Lewati'}
+          {mood ? (
+            <>
+              <Check className="w-4 h-4" />
+              Simpan Refleksi
+            </>
+          ) : 'Lewati'}
         </button>
       </div>
     </div>
@@ -189,8 +197,9 @@ function HabitCard({ habit, isCompleted, onComplete, onUndo }) {
           {/* Right: action */}
           {isCompleted ? (
             <div className="flex items-center gap-2 shrink-0">
-              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-primary text-white">
-                ✓ Selesai
+              <span className="text-xs font-bold px-2.5 py-1 rounded-xl bg-primary text-white flex items-center gap-1">
+                <Check className="w-3 h-3" />
+                Selesai
               </span>
               <button
                 onClick={() => onUndo(habit.id)}
@@ -252,16 +261,16 @@ export default function DashboardContent() {
       {/* === GREETING === */}
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs text-muted font-semibold uppercase tracking-wider">
-            {new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}
-          </p>
-          <h1 className="text-xl sm:text-2xl font-extrabold text-ink mt-0.5">
-            Hei, {user.name}! 👋
+          <h1 className="text-xl sm:text-2xl font-extrabold text-ink mt-0.5 flex items-center gap-2">
+            Halo, {user.name}!
           </h1>
           <p className="text-sm text-muted">
-            {progressPct === 100
-              ? 'Semua habit selesai hari ini, luar biasa! 🎉'
-              : 'Siap untuk langkah kecil hari ini?'}
+            {progressPct === 100 ? (
+              <span className="inline-flex items-center gap-1.5">
+                <PartyPopper className="w-4 h-4 text-primary shrink-0" />
+                Semua habit selesai hari ini, luar biasa!
+              </span>
+            ) : 'Siap untuk langkah kecil hari ini?'}
           </p>
         </div>
         <div className="shrink-0">
@@ -350,7 +359,12 @@ export default function DashboardContent() {
           {totalHabits === 0
             ? 'Belum ada habit aktif.'
             : completedToday === totalHabits
-            ? '🎉 Semua habit selesai!'
+            ? (
+              <span className="inline-flex items-center gap-1.5">
+                Semua habit selesai!
+                <PartyPopper className="w-4 h-4 text-primary shrink-0" />
+              </span>
+            )
             : `${totalHabits - completedToday} habit lagi untuk selesai hari ini`}
         </p>
         <div className="w-full h-3 bg-gray-100 rounded-full overflow-hidden" role="progressbar" aria-valuenow={progressPct} aria-valuemin={0} aria-valuemax={100}>
@@ -387,7 +401,9 @@ export default function DashboardContent() {
 
         {activeHabits.length === 0 ? (
           <Card className="p-8 text-center bg-gray-50/70 border-dashed border-2 border-gray-200">
-            <div className="text-3xl mb-3">🌱</div>
+            <div className="flex justify-center mb-3">
+              <Sprout className="w-12 h-12 text-emerald-500" />
+            </div>
             <h3 className="text-sm font-bold text-ink">Belum ada habit aktif</h3>
             <p className="text-xs text-muted mt-1">Selesaikan onboarding untuk mendapatkan habit rekomendasimu.</p>
           </Card>
@@ -454,8 +470,10 @@ export default function DashboardContent() {
                 className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-primary/10 border border-primary/20 text-xs font-bold text-primary-dark"
                 title={ach.description}
               >
-                <span>{ach.icon}</span>
-                <span>{ach.title}</span>
+                <span className="flex items-center gap-1.5 text-xs font-bold text-primary-dark">
+                <ach.icon className="w-4 h-4" />
+                {ach.title}
+              </span>
               </div>
             ))}
           </div>
@@ -470,8 +488,9 @@ export default function DashboardContent() {
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-sm font-extrabold text-emerald-900">
-                Streak {streak.current} Hari Aktif! 🔥
+              <h3 className="text-sm font-extrabold text-emerald-900 flex items-center gap-1.5">
+                Streak {streak.current} Hari Aktif!
+                <Flame className="w-5 h-5 text-amber-500 fill-amber-500 shrink-0" />
               </h3>
               <p className="text-xs text-emerald-700 mt-0.5 leading-relaxed">
                 Kamu punya {streak.shieldsAvailable} Streak Shield. Jika melewatkan 1 hari karena tugas
