@@ -31,8 +31,7 @@ function LogoutModal({ open, onClose, onConfirm }) {
         </div>
         <h2 className="text-lg font-extrabold text-ink">Yakin ingin logout?</h2>
         <p className="text-sm text-muted mt-2 leading-relaxed">
-          Kamu akan kembali ke halaman utama. Data demo di browser ini akan direset
-          agar perjalanan bisa dimulai dari awal.
+          Kamu tetap bisa melanjutkan perjalanan sehatmu!
         </p>
 
         <div className="flex gap-3 mt-6">

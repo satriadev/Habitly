@@ -75,22 +75,6 @@ export default function Footer() {
               <li>Manajemen Layar</li>
             </ul>
           </div>
-
-          {/* Kepatuhan & Subtema */}
-          <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-muted">
-              Informasi Lomba
-            </h4>
-            <p className="text-xs text-muted leading-relaxed">
-              <strong>Subtema:</strong> Designing a Healthier Society Through the Web
-            </p>
-            <p className="text-xs text-muted leading-relaxed">
-              <strong>Target Pengguna:</strong> Mahasiswa usia 18–24 tahun dengan jadwal dinamis.
-            </p>
-            <p className="text-xs text-muted leading-relaxed">
-              <strong>Arsitektur:</strong> Static Web &bull; Client-side State &bull; LocalStorage
-            </p>
-          </div>
         </div>
 
         {/* Disclaimer Medis & Hak Cipta */}
