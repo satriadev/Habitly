@@ -10,6 +10,7 @@ import { useHabit } from '../context/HabitContext';
 import Button from '../components/ui/Button';
 import Badge from '../components/ui/Badge';
 import Card from '../components/ui/Card';
+import logo from '../assets/Logo.png';
 
 // ---- Data ----
 const goals = [
@@ -393,7 +394,7 @@ export default function Onboarding() {
           {/* Habitly Logo & wordmark */}
           <button onClick={() => navigate('/')} className="flex items-center gap-2 focus:outline-none">
             <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center">
-              <img src="/src/assets/Logo.png" alt="Habitly" className="w-6 h-6 object-contain"
+              <img src={logo} alt="Habitly" className="w-6 h-6 object-contain"
                 onError={e => { e.target.style.display = 'none'; }}
               />
             </div>

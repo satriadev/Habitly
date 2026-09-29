@@ -15,6 +15,7 @@ import {
 import { useHabit } from '../context/HabitContext';
 import { createAccount, getAccounts, setSession } from '../data/dummyAccounts';
 import Button from '../components/ui/Button';
+import logo from '../assets/Logo.png';
 
 export default function SignUp() {
   const { updateUserName, setStreak } = useHabit();
@@ -71,7 +72,7 @@ export default function SignUp() {
           </Link>
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center">
-              <img src="/src/assets/Logo.png" alt="Habitly" className="w-6 h-6 object-contain" onError={e => { e.target.style.display = 'none'; }} />
+              <img src={logo} alt="Habitly" className="w-6 h-6 object-contain" onError={e => { e.target.style.display = 'none'; }} />
             </div>
             <span className="font-extrabold text-ink text-base">Habitly</span>
           </div>

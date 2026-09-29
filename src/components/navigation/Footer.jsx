@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Heart, Sparkles, Award } from 'lucide-react';
+import logo from '../../assets/Logo.png';
 
 export default function Footer() {
   return (
@@ -12,7 +13,7 @@ export default function Footer() {
             <div className="flex items-center gap-3">
               <div className="flex flex-col">
               <img
-                src="/src/assets/Logo.png"
+                src={logo}
                 alt="Habitly Logo"
                 className="w-32 object-contain"
                 onError={(e) => {

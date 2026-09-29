@@ -9,6 +9,7 @@ import { useHabit } from '../../context/HabitContext';
 import { getLevelFromXp } from '../../data/habits';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import { clearSession } from '../../data/dummyAccounts';
+import logo from '../../assets/Logo.png';
 
 // ---- Logout confirmation modal ----
 function LogoutModal({ open, onClose, onConfirm }) {
@@ -76,7 +77,7 @@ function Sidebar({ activePath, onOpenLogout }) {
       <div className="p-6 border-b border-gray-100">
         <button onClick={() => navigate('/')} className="flex flex-col items-center group">
             <img
-                src="/src/assets/Logo.png"
+                src={logo}
                 alt="Habitly Logo"
                 className="w-32 object-contain"
                 onError={(e) => {
@@ -207,7 +208,7 @@ function MobileHeader({ onMenuOpen }) {
     <header className="lg:hidden sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-gray-100 px-4 py-3 flex items-center justify-between">
       <div className="flex items-center gap-2.5">
        <img
-          src="/src/assets/Logo.png"
+          src={logo}
           alt="Habitly Logo"
           className="w-24 object-contain"
           onError={(e) => {

@@ -7,6 +7,7 @@ import {
   Droplets, Footprints, Moon, HeartHandshake, Apple, PhoneOff,
   Share2,
 } from 'lucide-react';
+import logo from '../../assets/Logo.png';
 
 const WIDTH = 1080;
 const HEIGHT = 1080;
@@ -47,7 +48,7 @@ const StreakShareCard = forwardRef(function StreakShareCard(props, ref) {
       <div className="relative flex items-center justify-between">
         <div className="flex items-center gap-6">
           <img
-                src="/src/assets/Logo.png"
+                src={logo}
                 alt="Habitly Logo"
                 className="w-32 object-contain"
                 onError={(e) => {

@@ -13,6 +13,7 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { useAccessibility } from '../../context/AccessibilityContext';
+import logo from '../../assets/Logo.png';
 import Button from '../ui/Button';
 
 export default function Navbar() {
@@ -57,7 +58,7 @@ export default function Navbar() {
           >
             <div className="flex flex-col">
               <img
-                src="/src/assets/Logo.png"
+                src={logo}
                 alt="Habitly Logo"
                 className="w-32 object-contain"
                 onError={(e) => {
