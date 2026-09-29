@@ -27,7 +27,6 @@ const difficulties = [
     label: 'Ringan',
     sublabel: 'Easy Start',
     desc: 'Kurang dari 2 menit. Sempurna untuk pemula yang baru memulai perjalanan.',
-    emoji: '🌱',
     xp: '+ 10 XP/habit',
   },
   {
@@ -35,7 +34,6 @@ const difficulties = [
     label: 'Sedang',
     sublabel: 'Moderate',
     desc: '5 – 10 menit. Untuk kamu yang sudah siap sedikit lebih konsisten.',
-    emoji: '🔥',
     xp: '+ 15 XP/habit',
   },
   {
@@ -43,7 +41,6 @@ const difficulties = [
     label: 'Tantangan',
     sublabel: 'Challenge',
     desc: '15 menit lebih. Cocok untuk yang siap membuat perubahan nyata.',
-    emoji: '⚡',
     xp: '+ 25 XP/habit',
   },
 ];
@@ -91,10 +88,6 @@ function Step1Goal({ selectedGoal, setSelectedGoal, onNext }) {
   return (
     <div className="space-y-6">
       <div className="text-center space-y-2">
-        <div className="inline-flex items-center gap-1.5 text-xs font-bold text-primary uppercase tracking-wide">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Langkah 1 dari 3</span>
-        </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-ink">
           Apa yang ingin kamu perbaiki?
         </h2>
@@ -120,7 +113,7 @@ function Step1Goal({ selectedGoal, setSelectedGoal, onNext }) {
               }`}
             >
               <div className="flex items-center gap-3">
-                <div className={`p-2.5 rounded-xl ${g.color} group-hover:scale-105 transition-transform`}>
+                <div className={`p-2.5 rounded-xl ${isSelected ? 'text-primary-dark' : 'text-ink'} group-hover:scale-105 transition-transform`}>
                   <Icon className="w-5 h-5" />
                 </div>
                 <span className={`text-sm font-bold ${isSelected ? 'text-primary-dark' : 'text-ink'}`}>
@@ -158,10 +151,6 @@ function Step2Difficulty({ selectedDifficulty, setSelectedDifficulty, onNext, on
   return (
     <div className="space-y-6">
       <div className="text-center space-y-2">
-        <div className="inline-flex items-center gap-1.5 text-xs font-bold text-primary uppercase tracking-wide">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Langkah 2 dari 3</span>
-        </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-ink">
           Seberapa besar langkah yang ingin kamu mulai?
         </h2>
@@ -186,7 +175,6 @@ function Step2Difficulty({ selectedDifficulty, setSelectedDifficulty, onNext, on
               }`}
             >
               <div className="flex items-start gap-3">
-                <span className="text-2xl">{d.emoji}</span>
                 <div>
                   <div className="flex items-center gap-2 mb-1">
                     <span className={`text-base font-extrabold ${isSelected ? 'text-primary-dark' : 'text-ink'}`}>
@@ -262,10 +250,6 @@ function Step3Habits({ goal, difficulty, onBack, onFinish }) {
   return (
     <div className="space-y-6">
       <div className="text-center space-y-2">
-        <div className="inline-flex items-center gap-1.5 text-xs font-bold text-primary uppercase tracking-wide">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Langkah 3 dari 3</span>
-        </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-ink">
           Rekomendasi Micro-Habit Untukmu
         </h2>
@@ -277,14 +261,13 @@ function Step3Habits({ goal, difficulty, onBack, onFinish }) {
       {/* Context summary badge */}
       <div className="flex items-center justify-center gap-2 flex-wrap">
         {goalData && (
-          <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border ${categoryColorMap[goal] || ''}`}>
+          <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs border font-medium bg-primary-dark text-white border-primary/30 || ''}`}>
             {GoalIcon && <GoalIcon className="w-3.5 h-3.5" />}
             {goalData.label}
           </span>
         )}
         {diffData && (
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border bg-primary/10 text-primary-dark border-primary/30">
-            <span>{diffData.emoji}</span>
             {diffData.label}
           </span>
         )}
@@ -309,7 +292,7 @@ function Step3Habits({ goal, difficulty, onBack, onFinish }) {
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 space-y-2">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${categoryColorMap[h.category] || 'bg-gray-100 text-gray-700'}`}>
+                    <span className={`text-xs font-medium px-2 py-0.5 rounded-full border bg-primary-dark text-white border-primary/30 || 'bg-gray-100 text-gray-700'}`}>
                       {h.categoryLabel}
                     </span>
                     <span className="text-xs text-muted font-medium flex items-center gap-1">
@@ -358,8 +341,7 @@ function Step3Habits({ goal, difficulty, onBack, onFinish }) {
           disabled={selectedIds.length === 0}
           className="flex-1 gap-2"
         >
-          <span>Mulai Journey!</span>
-          <Sparkles className="w-4 h-4" />
+          <span>Start Your Journey!</span>
         </Button>
       </div>
     </div>
