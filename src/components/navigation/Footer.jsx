@@ -32,11 +32,6 @@ export default function Footer() {
               Website pendamping kebiasaan sehat untuk mahasiswa. Membangun rutinitas bertahap melalui
               micro-habits, smart streak, dan konsistensi yang fleksibel.
             </p>
-
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-primary/10 text-primary-dark text-xs font-semibold">
-              <Award className="w-4 h-4 text-primary" />
-              <span>INVENTION 2026 Web Design Competition</span>
-            </div>
           </div>
 
           {/* Navigasi Cepat */}
@@ -74,12 +69,12 @@ export default function Footer() {
               Pilar Kesehatan
             </h4>
             <ul className="space-y-2 text-sm text-muted">
-              <li>💧 Hidrasi Harian</li>
-              <li>🚶 Aktivitas Fisik</li>
-              <li>😴 Kualitas Tidur</li>
-              <li>🧘 Kesejahteraan Mental</li>
-              <li>🥗 Nutrisi Seimbang</li>
-              <li>📱 Manajemen Layar</li>
+              <li>Hidrasi Harian</li>
+              <li>Aktivitas Fisik</li>
+              <li>Kualitas Tidur</li>
+              <li>Kesejahteraan Mental</li>
+              <li>Nutrisi Seimbang</li>
+              <li>Manajemen Layar</li>
             </ul>
           </div>
 
@@ -103,7 +98,7 @@ export default function Footer() {
         {/* Disclaimer Medis & Hak Cipta */}
         <div className="pt-8 border-t border-gray-100 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted">
           <p className="max-w-2xl text-center md:text-left leading-relaxed">
-            <strong>Catatan Edukatif:</strong> Habitly bukan merupakan aplikasi diagnosis medis dan
+            <strong>Catatan:</strong> Habitly bukan merupakan aplikasi diagnosis medis dan
             tidak menyediakan diagnosis atau instruksi klinis. Konten kebiasaan ditujukan sebagai edukasi
             dan panduan gaya hidup sehat harian.
           </p>

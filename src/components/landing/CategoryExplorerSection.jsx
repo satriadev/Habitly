@@ -38,9 +38,6 @@ export default function CategoryExplorerSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold tracking-wide uppercase">
-            <span>Katalog Micro-Habits</span>
-          </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
             Pilih Fokus Sehatmu Hari Ini
           </h2>
@@ -121,19 +118,6 @@ export default function CategoryExplorerSection() {
                       {habit.benefit}
                     </p>
                   </div>
-                </div>
-
-                <div className="pt-4 mt-6 border-t border-gray-100 flex items-center justify-between">
-                  <Badge variant="success" size="sm">
-                    Tingkat: {habit.difficulty}
-                  </Badge>
-                  <button
-                    onClick={() => navigate('/signup')}
-                    className="text-xs font-bold text-primary hover:text-primary-dark inline-flex items-center gap-1 group"
-                  >
-                    <span>Mulai Habit</span>
-                    <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                  </button>
                 </div>
               </Card>
             ))}

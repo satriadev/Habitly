@@ -17,10 +17,6 @@ export default function ProblemSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold tracking-wide uppercase">
-            <AlertCircle className="w-3.5 h-3.5" />
-            <span>Problem Statement Mahasiswa</span>
-          </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
             Tahu itu sehat, belum tentu mudah dilakukan.
           </h2>
@@ -40,9 +36,6 @@ export default function ProblemSection() {
               className="p-6 bg-slate-50/60 border-gray-200/70 flex flex-col justify-between"
             >
               <div className="space-y-3">
-                <span className="text-3xl" role="img" aria-label="emoticon">
-                  {item.emoji}
-                </span>
                 <p className="text-sm text-ink/80 italic leading-relaxed">
                   "{item.quote}"
                 </p>
@@ -61,9 +54,6 @@ export default function ProblemSection() {
         {/* The Habitly Difference (Comparison Table) */}
         <div className="mt-12 bg-bg rounded-3xl p-6 sm:p-10 border border-gray-200/80 shadow-sm">
           <div className="text-center max-w-2xl mx-auto mb-8 space-y-2">
-            <span className="text-xs font-bold tracking-wider uppercase text-primary">
-              Pendekatan Baru
-            </span>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-ink">
               Bukan sekadar mencatat kebiasaan.
             </h3>

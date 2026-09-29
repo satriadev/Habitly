@@ -20,10 +20,6 @@ export default function StreakPhilosophySection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold tracking-wide uppercase">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>Inovasi Utama Habitly</span>
-          </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
             Konsistensi Sejati Tanpa Rasa Bersalah
           </h2>
@@ -82,16 +78,10 @@ export default function StreakPhilosophySection() {
             <div className="bg-surface rounded-3xl p-6 sm:p-8 border border-gray-200/80 shadow-xl relative">
               <div className="flex items-center justify-between pb-4 border-b border-gray-100">
                 <div>
-                  <span className="text-xs font-bold text-muted uppercase tracking-wider block">
-                    Simulasi Interaktif
-                  </span>
                   <h4 className="text-base font-extrabold text-ink">
                     Mekanisme Proteksi Streak Shield
                   </h4>
                 </div>
-                <Badge variant={shieldTriggered ? 'warning' : 'success'} size="sm">
-                  {shieldTriggered ? '🛡️ Shield Terpakai' : '🛡️ Shield Siap (1/2)'}
-                </Badge>
               </div>
 
               {/* Status Box */}
@@ -124,8 +114,8 @@ export default function StreakPhilosophySection() {
                 >
                   <p className="font-semibold mb-1">
                     {shieldTriggered
-                      ? '🛡️ Streak Shield Aktif: "Kemarin kamu terlewat karena nugas."'
-                      : 'ℹ️ Kondisi Biasa: Rutinitas harian berjalan sesuai rencana.'}
+                      ? 'Streak Shield Aktif: "Kemarin kamu terlewat karena nugas."'
+                      : 'Kondisi Biasa: Rutinitas harian berjalan sesuai rencana.'}
                   </p>
                   <p className="text-[11px] leading-relaxed">
                     {shieldTriggered

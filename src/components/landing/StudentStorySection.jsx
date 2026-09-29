@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import Card from '../ui/Card';
 import Badge from '../ui/Badge';
 import Button from '../ui/Button';
+import rakaImg from '../../assets/raka.jpg';
 
 export default function StudentStorySection() {
   const navigate = useNavigate();
@@ -12,9 +13,6 @@ export default function StudentStorySection() {
     <section className="py-16 md:py-24 bg-bg relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary-dark text-xs font-bold tracking-wide uppercase">
-            <span>Studi Kasus Pengguna</span>
-          </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-ink tracking-tight">
             Kisah Nyata Mahasiswa Bersama Habitly
           </h2>
@@ -28,23 +26,17 @@ export default function StudentStorySection() {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             {/* Left: Avatar & Profile */}
             <div className="md:col-span-4 text-center md:text-left space-y-4">
-              <div className="w-24 h-24 mx-auto md:mx-0 rounded-3xl bg-gradient-to-tr from-primary to-emerald-400 p-1 shadow-lg">
-                <div className="w-full h-full bg-surface rounded-[22px] flex items-center justify-center text-4xl">
-                  👨‍🎓
-                </div>
-              </div>
-              <div>
-                <h3 className="text-xl font-extrabold text-ink">Raka Pratama</h3>
-                <p className="text-xs text-muted">20 Tahun &bull; Mahasiswa Teknik Informatika</p>
-              </div>
-              <div className="flex flex-wrap gap-1.5 justify-center md:justify-start">
-                <Badge variant="primary" size="sm">
-                  Aktif Kuliah
-                </Badge>
-                <Badge variant="warning" size="sm">
-                  Organisasi BEM
-                </Badge>
-              </div>
+            <div className="w-44 sm:w-52 mx-auto md:mx-0 aspect-[3/4] rounded-2xl overflow-hidden shadow-lg ring-1 ring-black/5">
+              <img
+                src={rakaImg}
+                alt="Foto Raka Pratama"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div>
+              <h3 className="text-xl font-extrabold text-ink">Raka Pratama</h3>
+              <p className="text-xs text-muted">20 Tahun &bull; Mahasiswa Informatika</p>
+            </div>
             </div>
 
             {/* Right: The Journey Experience */}
