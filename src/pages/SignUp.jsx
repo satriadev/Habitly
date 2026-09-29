@@ -17,7 +17,7 @@ import { createAccount, getAccounts, setSession } from '../data/dummyAccounts';
 import Button from '../components/ui/Button';
 
 export default function SignUp() {
-  const { updateUserName } = useHabit();
+  const { updateUserName, setStreak } = useHabit();
   const navigate = useNavigate();
 
   const [name, setName] = useState('');
@@ -52,6 +52,7 @@ export default function SignUp() {
     const account = createAccount({ name, email, username, password });
     setSession(account);
     updateUserName(account.name);
+    setStreak(99);
     navigate('/onboarding', { replace: true });
   };
 

@@ -11,11 +11,11 @@ import {
   EyeOff,
 } from 'lucide-react';
 import { useHabit } from '../context/HabitContext';
-import { DUMMY_ACCOUNTS, findAccountByIdentifier, setSession } from '../data/dummyAccounts';
+import { DUMMY_ACCOUNTS, setSession } from '../data/dummyAccounts';
 import Button from '../components/ui/Button';
 
 export default function Login() {
-  const { state, updateUserName } = useHabit();
+  const { state, updateUserName, setStreak } = useHabit();
   const navigate = useNavigate();
 
   const [identifier, setIdentifier] = useState('');
@@ -23,31 +23,30 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
 
-  const handleAuthSuccess = (account) => {
-    updateUserName(account.name);
-    setSession(account);
+  const completeLogin = (name) => {
+    setError('');
+    updateUserName(name);
+    setStreak(99);
+    setSession({ id: 'guest', name, username: name.toLowerCase().replace(/\s+/g, '') });
     navigate(state.user.onboardingDone ? '/dashboard' : '/onboarding', { replace: true });
   };
 
   const handleLogin = (e) => {
     e.preventDefault();
-    const account = findAccountByIdentifier(identifier);
-    if (!account) {
-      setError('Akun tidak ditemukan. Periksa username/email kamu.');
+    const name = identifier.trim();
+    if (!name) {
+      setError('Masukkan nama dulu ya.');
       return;
     }
-    if (account.password !== password) {
-      setError('Password salah. Coba lagi.');
+    if (!password) {
+      setError('Masukkan password (bebas, selama kamu ingat).');
       return;
     }
-    handleAuthSuccess(account);
+    completeLogin(name);
   };
 
   const handleQuickLogin = (account) => {
-    setIdentifier(account.username);
-    setPassword(account.password);
-    setError('');
-    handleAuthSuccess(account);
+    completeLogin(account.name);
   };
 
   return (
@@ -92,7 +91,7 @@ export default function Login() {
               {/* Identifier */}
               <div>
                 <label htmlFor="identifier" className="block text-xs font-bold text-ink mb-1.5">
-                  Username atau Email
+                  Nama
                 </label>
                 <div className="flex items-center gap-2 px-3.5 py-3 rounded-xl border-2 border-gray-200 focus-within:border-primary bg-white transition-colors">
                   <User className="w-4 h-4 text-muted shrink-0" />
@@ -101,7 +100,7 @@ export default function Login() {
                     type="text"
                     value={identifier}
                     onChange={(e) => { setIdentifier(e.target.value); setError(''); }}
-                    placeholder="mis. satria"
+                    placeholder="mis. Satria"
                     autoComplete="username"
                     className="w-full text-sm text-ink placeholder:text-gray-400 focus:outline-none"
                   />

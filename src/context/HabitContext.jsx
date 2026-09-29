@@ -71,6 +71,19 @@ export function HabitProvider({ children }) {
     setTimeout(() => setToast(null), 3500);
   }, []);
 
+  // ---- Set streak (demo: 99 days) ----
+  const setStreak = useCallback((days) => {
+    setState(prev => ({
+      ...prev,
+      streak: {
+        ...prev.streak,
+        current: days,
+        longest: Math.max(prev.streak.longest, days),
+        lastActiveDate: getToday(),
+      },
+    }));
+  }, []);
+
   // ---- Onboarding complete ----
   const completeOnboarding = useCallback((goal, goalLabel, difficulty, selectedHabits) => {
     setState(prev => {
@@ -91,7 +104,7 @@ export function HabitProvider({ children }) {
         },
         habits: newHabits,
         xp: 0,
-        streak: { ...getDefaultState().streak, shieldsAvailable: 2 },
+        streak: prev.streak,
       };
     });
   }, []);
@@ -260,6 +273,7 @@ export function HabitProvider({ children }) {
         toast,
         // Actions
         completeOnboarding,
+        setStreak,
         completeHabit,
         uncompleteHabit,
         addHabit,
