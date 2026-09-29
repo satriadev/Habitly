@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import {
+  Check,
   CheckCircle2,
   Circle,
   Flame,
@@ -11,6 +12,7 @@ import {
   Meh,
   Frown,
   Award,
+  MoveDown,
 } from 'lucide-react';
 import Card from '../ui/Card';
 import Badge from '../ui/Badge';
@@ -108,8 +110,9 @@ export default function InteractiveHeroWidget() {
         {/* Micro-habit card item (Interactive Check-in) */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-muted">
-              Coba Klik Micro-Habit Ini 👇
+            <span className="text-xs font-bold uppercase tracking-wider text-muted inline-flex items-center gap-1">
+              Coba Klik Micro-Habit Ini
+              <MoveDown className="w-3.5 h-3.5 text-primary animate-bounce" />
             </span>
             <span className="text-xs text-primary font-medium flex items-center gap-1">
               <Sparkles className="w-3 h-3" />
@@ -159,13 +162,13 @@ export default function InteractiveHeroWidget() {
             </div>
 
             <span
-              className={`text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 transition-colors ${
+              className={`text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 transition-colors inline-flex items-center gap-1 ${
                 completed
                   ? 'bg-primary text-white'
                   : 'bg-gray-100 text-ink/70 group-hover:bg-primary/10'
               }`}
             >
-              {completed ? '✓ Selesai' : 'Centang'}
+              {completed ? (<><Check className="w-3.5 h-3.5" /> Selesai</>) : 'Centang'}
             </span>
           </div>
 

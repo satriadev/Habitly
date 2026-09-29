@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
 import {
-  BookOpen, Plus, CheckCircle2, Circle, Trash2,
+  BookOpen, Plus, Check, CheckCircle2, Circle, Trash2,
   Droplets, Footprints, Moon, HeartHandshake, Apple, PhoneOff, Sparkles,
-  Clock, Zap,
+  Clock, Zap, Sprout,
 } from 'lucide-react';
 import { useHabit } from '../context/HabitContext';
 import AppLayout from '../components/navigation/AppLayout';
@@ -46,7 +46,9 @@ export default function HabitsPage() {
         {/* Habit List */}
         {activeHabits.length === 0 ? (
           <Card className="p-12 text-center bg-gray-50/70 border-dashed border-2 border-gray-200">
-            <div className="text-4xl mb-3">🌱</div>
+            <div className="flex justify-center mb-3">
+              <Sprout className="w-12 h-12 text-emerald-500" />
+            </div>
             <h3 className="text-base font-bold text-ink">Belum ada habit aktif</h3>
             <p className="text-sm text-muted mt-2">Mulai dari onboarding untuk mendapatkan rekomendasi micro-habit.</p>
           </Card>
@@ -87,8 +89,8 @@ export default function HabitsPage() {
                         </h3>
                         <p className="text-xs text-muted mt-1 leading-relaxed line-clamp-2">{habit.benefit}</p>
                         <div className="flex items-center gap-2 mt-2">
-                          <Badge variant={isCompleted ? 'success' : 'muted'} size="sm">
-                            {isCompleted ? '✓ Selesai hari ini' : '○ Belum selesai'}
+                          <Badge variant={isCompleted ? 'success' : 'muted'} size="sm" icon={isCompleted ? Check : Circle}>
+                            {isCompleted ? 'Selesai hari ini' : 'Belum selesai'}
                           </Badge>
                           <Badge variant="default" size="sm">{habit.difficulty}</Badge>
                         </div>

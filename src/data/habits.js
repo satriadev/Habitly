@@ -1,3 +1,5 @@
+import { Droplet, Footprints, Smartphone, Brain, Flame, Zap, Dumbbell, Trophy, Target } from 'lucide-react';
+
 // =========================================================
 // Micro-habits library (rule-based recommendation engine)
 // =========================================================
@@ -381,7 +383,7 @@ export const challengesDB = [
     categoryLabel: 'Hidrasi',
     duration: 7,
     xpReward: 100,
-    icon: '💧',
+    icon: Droplet,
   },
   {
     id: 'chal-2',
@@ -391,7 +393,7 @@ export const challengesDB = [
     categoryLabel: 'Aktivitas Fisik',
     duration: 7,
     xpReward: 100,
-    icon: '🚶',
+    icon: Footprints,
   },
   {
     id: 'chal-3',
@@ -401,7 +403,7 @@ export const challengesDB = [
     categoryLabel: 'Manajemen Layar',
     duration: 5,
     xpReward: 75,
-    icon: '📱',
+    icon: Smartphone,
   },
   {
     id: 'chal-4',
@@ -411,7 +413,7 @@ export const challengesDB = [
     categoryLabel: 'Kesehatan Mental',
     duration: 5,
     xpReward: 75,
-    icon: '🧘',
+    icon: Brain,
   },
 ];
 
@@ -421,7 +423,7 @@ export const achievementsDB = [
     id: 'ach-1',
     title: 'Langkah Pertama',
     description: 'Selesaikan habit pertamamu.',
-    icon: '👣',
+    icon: Footprints,
     condition: (stats) => stats.totalCompleted >= 1,
     xpReward: 50,
   },
@@ -429,7 +431,7 @@ export const achievementsDB = [
     id: 'ach-2',
     title: '3-Day Starter',
     description: 'Pertahankan streak 3 hari.',
-    icon: '🔥',
+    icon: Flame,
     condition: (stats) => stats.currentStreak >= 3,
     xpReward: 75,
   },
@@ -437,7 +439,7 @@ export const achievementsDB = [
     id: 'ach-3',
     title: '7-Day Consistent',
     description: 'Pertahankan streak 7 hari.',
-    icon: '⚡',
+    icon: Zap,
     condition: (stats) => stats.currentStreak >= 7,
     xpReward: 150,
   },
@@ -445,7 +447,7 @@ export const achievementsDB = [
     id: 'ach-4',
     title: 'Comeback Hero',
     description: 'Kembali berolahraga setelah melewatkan 1 hari.',
-    icon: '💪',
+    icon: Dumbbell,
     condition: (stats) => stats.comebackCount >= 1,
     xpReward: 100,
   },
@@ -453,7 +455,7 @@ export const achievementsDB = [
     id: 'ach-5',
     title: 'Habit Builder',
     description: 'Selesaikan total 30 kebiasaan.',
-    icon: '🏆',
+    icon: Trophy,
     condition: (stats) => stats.totalCompleted >= 30,
     xpReward: 200,
   },
@@ -461,7 +463,7 @@ export const achievementsDB = [
     id: 'ach-6',
     title: 'Challenge Complete',
     description: 'Selesaikan 1 weekly challenge.',
-    icon: '🎯',
+    icon: Target,
     condition: (stats) => stats.challengesCompleted >= 1,
     xpReward: 150,
   },
@@ -485,12 +487,12 @@ export function getLevelFromXp(xp) {
 
 // Motivation quotes
 export const motivationQuotes = [
-  'Satu langkah kecil hari ini adalah investasi besar untuk masa depanmu. 🌱',
-  'Konsistensi kecil mengalahkan usaha besar yang tidak berkelanjutan. ✨',
-  'Kamu tidak perlu sempurna, kamu hanya perlu terus mencoba. 💪',
-  'Setiap hari adalah kesempatan baru untuk menjadi versi lebih baik dari dirimu. 🌟',
-  'Kebiasaan sehat dimulai dari keputusan kecil yang diulang setiap hari. 🔄',
-  'Progress, bukan kesempurnaan — itu yang membuat perbedaan nyata. 📈',
+  'Satu langkah kecil hari ini adalah investasi besar untuk masa depanmu.',
+  'Konsistensi kecil mengalahkan usaha besar yang tidak berkelanjutan.',
+  'Kamu tidak perlu sempurna, kamu hanya perlu terus mencoba.',
+  'Setiap hari adalah kesempatan baru untuk menjadi versi lebih baik dari dirimu.',
+  'Kebiasaan sehat dimulai dari keputusan kecil yang diulang setiap hari.',
+  'Progress, bukan kesempurnaan — itu yang membuat perbedaan nyata.',
 ];
 
 export function getTodayGreeting() {

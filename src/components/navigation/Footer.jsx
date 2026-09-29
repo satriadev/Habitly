@@ -10,22 +10,20 @@ export default function Footer() {
           {/* Brand & Concept */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
-                <img
-                  src="/src/assets/Logo.png"
-                  alt="Habitly Logo"
-                  className="w-7 h-7 object-contain"
-                  onError={(e) => {
-                    e.target.style.display = 'none';
-                    e.target.nextSibling.style.display = 'flex';
-                  }}
-                />
-                <span className="hidden text-primary font-bold">H</span>
-              </div>
-              <div>
-                <span className="text-xl font-black text-ink tracking-tight">Habitly</span>
-                <span className="block text-[11px] text-muted">Healthy Habit Journey for Students</span>
-              </div>
+              <div className="flex flex-col">
+              <img
+                src="/src/assets/Logo.png"
+                alt="Habitly Logo"
+                className="w-32 object-contain"
+                onError={(e) => {
+                  e.target.style.display = 'none';
+                  e.target.nextSibling.style.display = 'flex';
+                }}
+              />
+              <span className="text-[11px] text-muted tracking-tight hidden sm:block">
+                Small habits. Better days.
+              </span>
+            </div>
             </div>
 
             <p className="text-sm text-muted max-w-sm leading-relaxed">
