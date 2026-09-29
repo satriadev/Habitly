@@ -22,15 +22,9 @@ export default function HeroSection() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* Left Column: Value Proposition & CTAs */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-            {/* Pill Announcement */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary-dark text-xs sm:text-sm font-semibold animate-pulse-subtle">
-              <Sparkles className="w-4 h-4 text-primary" />
-              <span>Invention 2026 &bull; Healthy Habit Journey for Students</span>
-            </div>
-
+        <div className="grid grid-cols-1 gap-12 items-center">
+          {/* Kolom tengah */}
+          <div className="lg:col-span-12 max-w-3xl mx-auto space-y-6 text-center">
             {/* Main Headline */}
             <h1 className="text-3xl sm:text-5xl xl:text-6xl font-extrabold text-ink tracking-tight leading-[1.15]">
               Bangun kebiasaan sehat,{' '}
@@ -40,7 +34,7 @@ export default function HeroSection() {
             </h1>
 
             {/* Subtext */}
-            <p className="text-base sm:text-lg text-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            <p className="text-base sm:text-lg text-muted max-w-2xl mx-auto leading-relaxed">
               Habitly membantu mahasiswa membangun rutinitas sehat melalui{' '}
               <span className="font-semibold text-ink">micro-habits realistis</span>,{' '}
               <span className="font-semibold text-ink">daily check-in</span>, dan{' '}
@@ -49,7 +43,7 @@ export default function HeroSection() {
             </p>
 
             {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-2">
               <Button
                 size="lg"
                 variant="primary"
@@ -69,41 +63,6 @@ export default function HeroSection() {
                 <span>Lihat Cara Kerja</span>
               </Button>
             </div>
-
-            {/* Sign-in for returning users */}
-            <div className="text-center lg:text-left">
-              <p className="text-sm text-muted">
-                Sudah punya akun?{' '}
-                <button
-                  type="button"
-                  onClick={() => navigate('/login')}
-                  className="font-bold text-primary hover:text-primary-dark underline underline-offset-2 transition-colors"
-                >
-                  Masuk di sini
-                </button>
-              </p>
-            </div>
-
-            {/* Student-centric Highlights */}
-            <div className="pt-4 border-t border-gray-100 flex flex-wrap items-center justify-center lg:justify-start gap-y-2 gap-x-6 text-xs text-muted">
-              <div className="flex items-center gap-1.5">
-                <CheckCircle className="w-4 h-4 text-primary shrink-0" />
-                <span>Micro-habits &lt; 10 Menit</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-primary shrink-0" />
-                <span>Streak Shield Anti-Reset Kaku</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <Heart className="w-4 h-4 text-primary shrink-0" />
-                <span>Bebas Rasa Bersalah</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Live Interactive Widget */}
-          <div className="lg:col-span-5 flex justify-center">
-            <InteractiveHeroWidget />
           </div>
         </div>
       </div>

@@ -174,7 +174,7 @@ export default function InteractiveHeroWidget() {
             <div className="p-3.5 bg-emerald-50/70 border border-emerald-100 rounded-2xl animate-in fade-in duration-300">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-xs font-bold text-emerald-900">
-                  🎉 Bagus sekali! Bagaimana rasanya?
+                  Feedback
                 </span>
                 <span className="text-[11px] font-semibold text-emerald-700 bg-white px-2 py-0.5 rounded-full border border-emerald-200">
                   Total XP: {xp}
@@ -214,7 +214,6 @@ export default function InteractiveHeroWidget() {
             <Award className="w-3.5 h-3.5 text-primary" />
             Level 3 • Consistent
           </span>
-          <span className="italic">Widget interaktif langsung berfungsi</span>
         </div>
       </div>
     </div>
