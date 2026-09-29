@@ -2,7 +2,7 @@ import { forwardRef } from 'react';
 import { useHabit } from '../../context/HabitContext';
 import { getLevelFromXp } from '../../data/habits';
 import {
-  CheckCircle2, Circle, Flame, ShieldCheck, Sparkles,
+  Check, CheckCircle2, Circle, Flame, ShieldCheck, Sparkles,
   TrendingUp, Award, Smile, Meh, Frown, X, Star,
   Droplets, Footprints, Moon, HeartHandshake, Apple, PhoneOff,
   Share2,
@@ -103,7 +103,7 @@ const StreakShareCard = forwardRef(function StreakShareCard(props, ref) {
                       : 'border-gray-200 bg-gray-50 text-gray-300'
                   }`}
                 >
-                  {d.completed > 0 ? '✓' : '○'}
+                  {d.completed > 0 ? <Check className="w-7 h-7" /> : <Circle className="w-7 h-7" />}
                 </div>
               </div>
             );
@@ -115,7 +115,7 @@ const StreakShareCard = forwardRef(function StreakShareCard(props, ref) {
       <div className="relative mt-10 pt-8 border-t border-gray-100 flex items-center justify-between">
         <div className="text-lg text-ink">
           <span className="font-extrabold">{user.name}</span>
-          <span className="text-muted"> telah menyelesaikan {totalCompleted} kebiasaan sehat ✨</span>
+          <span className="text-muted"> telah menyelesaikan {totalCompleted} kebiasaan sehat <Sparkles className="inline w-5 h-5 text-amber-500 align-text-bottom" /></span>
         </div>
         <div className="text-base font-bold text-primary">
           Mulai Kebiasaanmu Juga →
