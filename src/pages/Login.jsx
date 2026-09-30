@@ -51,26 +51,24 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-bg flex flex-col">
-      {/* Top nav */}
-      <header className="bg-white/80 backdrop-blur-sm border-b border-gray-100 px-4 py-4 sticky top-0 z-10">
-        <div className="max-w-xl mx-auto flex items-center justify-between">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-ink transition-colors">
-            <ArrowLeft className="w-4 h-4" />
-            <span className="hidden sm:inline">Kembali ke Beranda</span>
-          </Link>
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center">
-              <img src={logo} alt="Habitly" className="w-6 h-6 object-contain" onError={e => { e.target.style.display = 'none'; }} />
-            </div>
-            <span className="font-extrabold text-ink text-base">Habitly</span>
-          </div>
-          <span className="w-8" />
-        </div>
-      </header>
+    <div className="min-h-screen bg-bg flex flex-col relative">
+      {/* Back button top-right */}
+      <Link
+        to="/"
+        aria-label="Kembali ke Beranda"
+        className="absolute top-4 left-4 z-10 inline-flex items-center gap-2 rounded-full bg-white border border-gray-200 shadow-sm px-3 py-2 text-sm font-semibold text-muted hover:text-ink hover:border-gray-300 transition-colors"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        <span className="hidden sm:inline">Kembali</span>
+      </Link>
 
       <main className="flex-1 flex flex-col items-center justify-start px-4 py-8 sm:py-12">
         <div className="w-full max-w-xl space-y-6">
+          {/* Logo */}
+          <div className="flex justify-center pt-4">
+            <img src={logo} alt="Habitly" className="h-12 w-28 object-contain" onError={e => { e.target.style.display = 'none'; }} />
+          </div>
+
           {/* Intro */}
           <div className="text-center space-y-2">
             <h1 className="text-2xl sm:text-3xl font-extrabold text-ink">
@@ -96,7 +94,7 @@ export default function Login() {
                     type="text"
                     value={identifier}
                     onChange={(e) => { setIdentifier(e.target.value); setError(''); }}
-                    placeholder="mis. Satria"
+                    placeholder="Masukan nama akun"
                     autoComplete="username"
                     className="w-full text-sm text-ink placeholder:text-gray-400 focus:outline-none"
                   />

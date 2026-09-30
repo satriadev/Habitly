@@ -375,39 +375,28 @@ export default function Onboarding() {
   };
 
   return (
-    <div className="min-h-screen bg-bg flex flex-col">
-      {/* Top nav bar */}
-      <header className="bg-white/80 backdrop-blur-sm border-b border-gray-100 px-4 py-4 sticky top-0 z-10">
-        <div className="max-w-xl mx-auto flex items-center justify-between">
-          <button
-            type="button"
-            onClick={() => step > 1 ? setStep(s => s - 1) : navigate('/')}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-ink transition-colors"
-            aria-label="Kembali"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span className="hidden sm:inline">
-              {step > 1 ? 'Langkah Sebelumnya' : 'Kembali ke Beranda'}
-            </span>
-          </button>
-
-          {/* Habitly Logo & wordmark */}
-          <button onClick={() => navigate('/')} className="flex items-center gap-2 focus:outline-none">
-            <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center">
-              <img src={logo} alt="Habitly" className="w-6 h-6 object-contain"
-                onError={e => { e.target.style.display = 'none'; }}
-              />
-            </div>
-            <span className="font-extrabold text-ink text-base">Habitly</span>
-          </button>
-
-          <span className="text-xs text-muted font-medium">Langkah {step}/3</span>
-        </div>
-      </header>
+    <div className="min-h-screen bg-bg flex flex-col relative">
+      {/* Back button top-left */}
+      <button
+        type="button"
+        onClick={() => step > 1 ? setStep(s => s - 1) : navigate('/')}
+        aria-label="Kembali"
+        className="absolute top-4 left-4 z-10 inline-flex items-center gap-2 rounded-full bg-white border border-gray-200 shadow-sm px-3 py-2 text-sm font-semibold text-muted hover:text-ink hover:border-gray-300 transition-colors"
+      >
+        <ArrowLeft className="w-4 h-4" />
+        <span className="hidden sm:inline">
+          {step > 1 ? 'Langkah Sebelumnya' : 'Kembali'}
+        </span>
+      </button>
 
       {/* Main content */}
       <main className="flex-1 flex flex-col items-center justify-start px-4 py-8 sm:py-12">
         <div className="w-full max-w-xl space-y-8">
+          {/* Logo */}
+          <div className="flex justify-center pt-4">
+            <img src={logo} alt="Habitly" className="h-12 w-28 object-contain" onError={e => { e.target.style.display = 'none'; }} />
+          </div>
+
           {/* Step progress */}
           <StepBar step={step} />
 
@@ -441,7 +430,6 @@ export default function Onboarding() {
           {/* Bottom disclaimer */}
           <p className="text-center text-xs text-muted">
             Kamu bisa mengubah preferensi ini kapan saja dari pengaturan profil.
-            <br />Habitly &bull; INVENTION 2026
           </p>
         </div>
       </main>

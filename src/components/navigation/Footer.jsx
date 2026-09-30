@@ -7,9 +7,9 @@ export default function Footer() {
   return (
     <footer className="bg-white border-t border-gray-200 pt-16 pb-12 text-ink">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
+        <div className="flex flex-col md:flex-row md:flex-wrap lg:flex-nowrap justify-between gap-10">
           {/* Brand & Concept */}
-          <div className="lg:col-span-2 space-y-4">
+          <div className="w-full lg:w-auto max-w-sm space-y-4">
             <div className="flex items-center gap-3">
               <div className="flex flex-col">
               <img
