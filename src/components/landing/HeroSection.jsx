@@ -1,8 +1,36 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Sparkles, CheckCircle, ShieldCheck, Heart } from 'lucide-react';
+import {
+  ArrowRight,
+  Sparkles,
+  CheckCircle,
+  ShieldCheck,
+  Heart,
+  Droplets,
+  Moon,
+  Footprints,
+  Apple,
+  PhoneOff,
+  HeartHandshake,
+  Flame,
+  Sun,
+  Trophy,
+} from 'lucide-react';
 import Button from '../ui/Button';
 import InteractiveHeroWidget from './InteractiveHeroWidget';
+
+const heroDecors = [
+  { Icon: Droplets,      iconColor: 'text-sky-500',      size: 'w-12 h-12 sm:w-16 sm:h-16', pos: 'top-[30%] -left-2 sm:top-[22%] sm:left-[3%]',      tilt: '-rotate-6',  visibility: 'hidden sm:flex',                duration: '7s',   delay: '0s' },
+  { Icon: Moon,          iconColor: 'text-indigo-500',    size: 'w-10 h-10 sm:w-14 sm:h-14', pos: 'top-[5%] -right-2 sm:right-[4%]',              tilt: 'rotate-12', visibility: 'hidden sm:flex',                duration: '8s',   delay: '0.8s' },
+  { Icon: Footprints,   iconColor: 'text-emerald-600',   size: 'w-11 h-11 sm:w-16 sm:h-16', pos: 'bottom-[18%] -left-3 sm:bottom-auto sm:top-[45%] sm:left-[7%]', tilt: '-rotate-12', visibility: 'hidden sm:flex',                duration: '7.5s', delay: '1.6s' },
+  { Icon: Apple,         iconColor: 'text-amber-500',     size: 'w-10 h-10 md:w-12 md:h-12', pos: 'bottom-[6%] -right-2 sm:right-[5%] sm:bottom-[12%]',         tilt: 'rotate-6',  visibility: 'hidden sm:flex',                duration: '8.5s', delay: '0.4s' },
+  { Icon: Sparkles,      iconColor: 'text-primary',       size: 'w-8 h-8 md:w-10 md:h-10',   pos: 'top-[14%] left-[16%]',                        tilt: '-rotate-12', visibility: 'hidden sm:flex',               duration: '9.5s', delay: '3s' },
+  { Icon: HeartHandshake, iconColor: 'text-purple-500',   size: 'w-12 h-12',                 pos: 'top-[55%] left-[20%]',                        tilt: '-rotate-6',  visibility: 'hidden md:flex',               duration: '9s',   delay: '2.2s' },
+  { Icon: Flame,         iconColor: 'text-orange-500',    size: 'w-9 h-9',                   pos: 'top-[6%] left-[24%]',                         tilt: '-rotate-12', visibility: 'hidden md:flex',               duration: '6s',   delay: '0.2s' },
+  { Icon: PhoneOff,      iconColor: 'text-rose-500',      size: 'w-14 h-14',                 pos: 'top-[36%] right-[10%]',                       tilt: 'rotate-12', visibility: 'hidden lg:flex',               duration: '6.5s', delay: '2.6s' },
+  { Icon: Sun,           iconColor: 'text-amber-500',     size: 'w-10 h-10',                 pos: 'bottom-[8%] right-[22%]',                     tilt: 'rotate-6',  visibility: 'hidden lg:flex',               duration: '7s',   delay: '1.2s' },
+  { Icon: Trophy,        iconColor: 'text-yellow-500',    size: 'w-9 h-9',                   pos: 'bottom-[30%] right-[24%]',                    tilt: '-rotate-6',  visibility: 'hidden lg:flex',               duration: '8s',   delay: '2.8s' },
+];
 
 export default function HeroSection() {
   const navigate = useNavigate();
@@ -21,7 +49,27 @@ export default function HeroSection() {
         <div className="absolute top-48 right-10 w-80 h-80 bg-emerald-300/15 rounded-full blur-3xl opacity-70" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Abstract habit-related floating decorations */}
+      <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+        {heroDecors.map((d, i) => {
+          const Icon = d.Icon;
+          return (
+            <div
+              key={i}
+              style={{ animationDuration: d.duration, animationDelay: d.delay }}
+              className={`absolute ${d.pos} ${d.visibility} animate-floaty`}
+            >
+              <div
+                className={`flex items-center justify-center ${d.size} rounded-3xl bg-white/80 border border-gray-100 backdrop-blur-sm shadow-[0_10px_30px_-8px_rgba(23,35,28,0.15)] ${d.tilt}`}
+              >
+                <Icon className={`${d.iconColor} w-1/2 h-1/2`} strokeWidth={2} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 gap-12 items-center">
           {/* Kolom tengah */}
           <div className="lg:col-span-12 max-w-3xl mx-auto space-y-6 text-center">
