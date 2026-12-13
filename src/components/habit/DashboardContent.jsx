@@ -12,6 +12,7 @@ import Card from '../ui/Card';
 import Badge from '../ui/Badge';
 import Button from '../ui/Button';
 import ShareStreakModal from './ShareStreakModal';
+import WeeklyProgressChart from './WeeklyProgressChart';
 
 // ---- Category helpers ----
 const categoryIconMap = {
@@ -249,8 +250,6 @@ export default function DashboardContent() {
     ? Math.round(((xp - currentLevel.minXp) / (nextLevelData.minXp - currentLevel.minXp)) * 100)
     : 100;
 
-  const maxCompleted = Math.max(...weeklyData.map(d => d.completed), 1);
-
   // Unlocked achievement objects
   const unlockedAchievementObjects = achievementsDB.filter(a =>
     unlockedAchievements.includes(a.id)
@@ -422,38 +421,13 @@ export default function DashboardContent() {
         )}
       </div>
 
-      {/* === WEEKLY PROGRESS CHART === */}
+      {/* === WEEKLY PROGRESS CHART (Recharts) === */}
       <Card className="p-4 sm:p-5">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-3">
           <h2 className="text-sm font-extrabold text-ink">Progress Mingguan</h2>
           <TrendingUp className="w-4 h-4 text-primary" />
         </div>
-        <div className="flex items-end justify-between gap-1" style={{ height: '80px' }}>
-          {weeklyData.map((d, i) => {
-            const barH = maxCompleted > 0 ? Math.round((d.completed / maxCompleted) * 100) : 0;
-            const isToday = d.date === today;
-            return (
-              <div key={i} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
-                <div className="w-full flex items-end justify-center flex-1">
-                  <div
-                    title={`${d.day}: ${d.completed} habit selesai`}
-                    className={`w-full rounded-t-lg transition-all duration-500 ${
-                      isToday
-                        ? 'bg-primary shadow-sm'
-                        : d.completed > 0
-                        ? 'bg-primary/35'
-                        : 'bg-gray-100'
-                    }`}
-                    style={{ height: `${Math.max(barH, d.completed > 0 ? 15 : 5)}%` }}
-                  />
-                </div>
-                <span className={`text-[10px] font-bold shrink-0 ${isToday ? 'text-primary' : 'text-muted'}`}>
-                  {d.day}
-                </span>
-              </div>
-            );
-          })}
-        </div>
+        <WeeklyProgressChart data={weeklyData} today={today} height={130} compact />
       </Card>
 
       {/* === ACHIEVEMENTS (if any) === */}

@@ -1,11 +1,13 @@
-import React, { useEffect, useState } from 'react';
-import { TrendingUp, Flame, ShieldCheck, Target, Calendar, Share2, Check, Circle } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { TrendingUp, Flame, Target, Calendar, Share2, Check, Circle, Activity } from 'lucide-react';
 import { useHabit } from '../context/HabitContext';
 import { getLevelFromXp, levels } from '../data/habits';
 import AppLayout from '../components/navigation/AppLayout';
 import Card from '../components/ui/Card';
 import Button from '../components/ui/Button';
 import ShareStreakModal from '../components/habit/ShareStreakModal';
+import WeeklyProgressChart from '../components/habit/WeeklyProgressChart';
+import ConsistencyTrendChart from '../components/habit/ConsistencyTrendChart';
 
 export default function Progress() {
   const { state, weeklyData, today, totalHabits } = useHabit();
@@ -19,11 +21,31 @@ export default function Progress() {
     : 100;
 
   const totalCompleted = Object.values(completionLog).flat().length;
-  const maxCompleted = Math.max(...weeklyData.map(d => d.completed), 1);
 
   const completionRate = weeklyData.length > 0
     ? Math.round(weeklyData.reduce((s, d) => s + d.pct, 0) / weeklyData.length)
     : 0;
+
+  const trendData = useMemo(() => {
+    const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+    return Array.from({ length: 14 }, (_, i) => {
+      const d = new Date();
+      d.setDate(d.getDate() - (13 - i));
+      const dateStr = d.toISOString().split('T')[0];
+      const completed = (completionLog[dateStr] || []).length;
+      const pct = totalHabits > 0 ? Math.min(100, Math.round((completed / totalHabits) * 100)) : 0;
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      return {
+        date: dateStr,
+        shortDate: `${dd}/${mm}`,
+        label: `${dayNames[d.getDay()]}, ${dd}/${mm}`,
+        completed,
+        total: totalHabits,
+        pct,
+      };
+    });
+  }, [completionLog, totalHabits]);
 
   useEffect(() => {
     document.title = 'Progress — Habitly | INVENTION 2026';
@@ -103,34 +125,38 @@ export default function Progress() {
           </div>
         </Card>
 
-        {/* Weekly bar chart */}
+        {/* Weekly bar chart (Recharts) */}
         <Card className="p-5">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-sm font-extrabold text-ink">Minggu Ini</h2>
+          <div className="flex items-center justify-between mb-3">
+            <div>
+              <h2 className="text-sm font-extrabold text-ink">Minggu Ini</h2>
+              <p className="text-xs text-muted">Jumlah habit selesai per hari (7 hari terakhir)</p>
+            </div>
             <TrendingUp className="w-4 h-4 text-primary" />
           </div>
-          <div className="flex items-end justify-between gap-2" style={{ height: '120px' }}>
-            {weeklyData.map((d, i) => {
-              const barH = maxCompleted > 0 ? Math.round((d.completed / maxCompleted) * 100) : 0;
-              const isToday = d.date === today;
-              return (
-                <div key={i} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
-                  <div className="text-[10px] font-bold text-muted mb-1">{d.completed}</div>
-                  <div className="w-full flex items-end justify-center flex-1">
-                    <div
-                      className={`w-full rounded-t-xl transition-all duration-500 ${
-                        isToday ? 'bg-primary' : d.completed > 0 ? 'bg-primary/35' : 'bg-gray-100'
-                      }`}
-                      style={{ height: `${Math.max(barH, d.completed > 0 ? 15 : 5)}%` }}
-                    />
-                  </div>
-                  <span className={`text-[10px] font-bold shrink-0 ${isToday ? 'text-primary' : 'text-muted'}`}>
-                    {d.day}
-                  </span>
-                </div>
-              );
-            })}
+          <WeeklyProgressChart data={weeklyData} today={today} height={200} />
+          <div className="flex items-center gap-4 mt-2 text-xs text-muted">
+            <span className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-primary inline-block" />
+              Hari Ini
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-[#9FD8BA] inline-block" />
+              Hari Lain
+            </span>
           </div>
+        </Card>
+
+        {/* 14-day consistency trend (Recharts) */}
+        <Card className="p-5">
+          <div className="flex items-center justify-between mb-3">
+            <div>
+              <h2 className="text-sm font-extrabold text-ink">Tren Konsistensi 14 Hari</h2>
+              <p className="text-xs text-muted">Persentase penyelesaian harian</p>
+            </div>
+            <Activity className="w-4 h-4 text-primary" />
+          </div>
+          <ConsistencyTrendChart data={trendData} height={200} />
         </Card>
 
         {/* Streak calendar preview */}
